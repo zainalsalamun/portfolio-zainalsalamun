@@ -1,11 +1,9 @@
 import React from "react";
 import { Col, Row } from "react-bootstrap";
-import { CgWindows } from "react-icons/cg";
 import { DiUbuntu, DiWindows } from "react-icons/di";
 import {
   SiVisualstudiocode,
   SiPostman,
-  SiSlack,
   SiVercel,
   SiMacos,
   SiAndroidstudio,
