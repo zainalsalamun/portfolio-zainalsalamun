@@ -1,63 +1,42 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import myImg from "../../Assets/avatar.svg";
-import Tilt from "react-parallax-tilt";
 import {
   AiFillGithub,
   AiOutlineTwitter,
   AiFillInstagram,
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import { useLanguage } from "../../context/LanguageContext";
 
 function Home2() {
+  const { t } = useLanguage();
 
   return (
     <Container fluid className="home-about-section" id="about">
       <Container>
-        <Row>
-          <Col md={8} className="home-about-description">
-            <h1 style={{ fontSize: "2.6em" }}>
-              LET ME <span className="purple"> INTRODUCE </span> MYSELF
-            </h1>
-            <p className="home-about-body">
-              I fell in love with programming and I have at least learnt
-              something, I think… 🤷‍♂️
-              <br />
-              <br />I like programming, especially mobile apps
-              <br />
-              My field of Interest's are building new &nbsp;
-              <i>
-                <b className="purple">Web and Mobile Technologies, Products </b> and
-                also in areas related to new Technologies
-              </i>
-              <br />
-              <br />
-              Whenever possible, I also apply my passion for developing products
-             
-              <i>
-                <b className="purple">
-                  {" "}
-                  Flutter, Android And web developer 
-                </b>
-              </i>
-              &nbsp; like
-              <i>
-                <b className="purple"> React.js, Node.js, Express js</b>
-              </i>
-            </p>
+        <Row className="align-items-center">
+          <Col lg={7} className="home-about-description">
+            <p className="section-label">{t("home.aboutLabel")}</p>
+            <h2>
+              {t("home.aboutTitle")}{" "}
+              <span className="purple">{t("home.aboutEmphasis")}</span>
+            </h2>
+            <p className="home-about-body">{t("home.aboutBody")}</p>
+            <Link to="/about" className="text-link">{t("home.aboutLink")}</Link>
           </Col>
-          <Col md={4} className="myAvtar">
-            <Tilt>
+          <Col lg={5} className="myAvtar">
+            <div className="avatar-frame">
               <img src={myImg} className="img-fluid" alt="avatar" />
-            </Tilt>
+              <span>{t("home.location")}</span>
+            </div>
           </Col>
         </Row>
         <Row>
           <Col md={12} className="home-about-social">
-            <h1>FIND ME ON</h1>
-            <p>
-              Feel free to <span className="purple">connect </span>with me
-            </p>
+            <p className="section-label">{t("home.socialLabel")}</p>
+            <h2>{t("home.socialTitle")}</h2>
             <ul className="home-about-social-links">
               <li className="social-icons">
                 <a
