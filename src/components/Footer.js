@@ -6,18 +6,20 @@ import {
   AiFillInstagram,
 } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
+import { useLanguage } from "../context/LanguageContext";
 
 function Footer() {
+  const { t } = useLanguage();
   let date = new Date();
   let year = date.getFullYear();
   return (
     <Container fluid className="footer">
       <Row>
         <Col md="4" className="footer-copywright">
-          <h3>Zainal Salamun</h3>
+          <h3><span className="footer-dot" /> Zainal Salamun</h3>
         </Col>
         <Col md="4" className="footer-copywright">
-          <h3>Copyright © {year} naltech</h3>
+          <h3>{t("footer.craft")} · {year}</h3>
         </Col>
         <Col md="4" className="footer-body">
           <ul className="footer-icons">
