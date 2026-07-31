@@ -1,33 +1,28 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "react-bootstrap/Navbar";
 import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
-import Button from "react-bootstrap/Button";
-import { Link } from "react-router-dom";
-import { CgGitFork } from "react-icons/cg";
-import { ImBlog } from "react-icons/im";
+import { Link, useLocation } from "react-router-dom";
 import {
-  AiFillStar,
   AiOutlineHome,
   AiOutlineFundProjectionScreen,
   AiOutlineUser,
+  AiOutlineArrowUp,
 } from "react-icons/ai";
-
 import { CgFileDocument } from "react-icons/cg";
+import { useLanguage } from "../context/LanguageContext";
 
 function NavBar() {
   const [expand, updateExpanded] = useState(false);
   const [navColour, updateNavbar] = useState(false);
+  const location = useLocation();
+  const { language, setLanguage, t } = useLanguage();
 
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
-    } else {
-      updateNavbar(false);
-    }
-  }
-
-  window.addEventListener("scroll", scrollHandler);
+  useEffect(() => {
+    const scrollHandler = () => updateNavbar(window.scrollY >= 20);
+    window.addEventListener("scroll", scrollHandler);
+    return () => window.removeEventListener("scroll", scrollHandler);
+  }, []);
 
   return (
     <Navbar
@@ -37,9 +32,12 @@ function NavBar() {
       className={navColour ? "sticky" : "navbar"}
     >
       <Container>
-        <Navbar.Brand href="/" className="d-flex">
-          {/* <img src={logo} className="img-fluid logo" alt="brand" /> */}
-          <h3>Portfolio</h3>
+        <Navbar.Brand as={Link} to="/" className="d-flex brand-lockup">
+          <span className="brand-mark">ZS</span>
+          <span className="brand-copy">
+            <strong>Zainal Salamun</strong>
+            <small>{t("brand.role")}</small>
+          </span>
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
@@ -52,10 +50,10 @@ function NavBar() {
           <span></span>
         </Navbar.Toggle>
         <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
+          <Nav className="ms-auto align-items-md-center">
             <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
+              <Nav.Link as={Link} to="/" active={location.pathname === "/"} onClick={() => updateExpanded(false)}>
+                <AiOutlineHome style={{ marginBottom: "2px" }} /> {t("nav.home")}
               </Nav.Link>
             </Nav.Item>
 
@@ -63,9 +61,10 @@ function NavBar() {
               <Nav.Link
                 as={Link}
                 to="/about"
+                active={location.pathname === "/about"}
                 onClick={() => updateExpanded(false)}
               >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> About
+                <AiOutlineUser style={{ marginBottom: "2px" }} /> {t("nav.about")}
               </Nav.Link>
             </Nav.Item>
 
@@ -73,12 +72,13 @@ function NavBar() {
               <Nav.Link
                 as={Link}
                 to="/project"
+                active={location.pathname === "/project"}
                 onClick={() => updateExpanded(false)}
               >
                 <AiOutlineFundProjectionScreen
                   style={{ marginBottom: "2px" }}
                 />{" "}
-                Projects
+                {t("nav.projects")}
               </Nav.Link>
             </Nav.Item>
 
@@ -86,23 +86,36 @@ function NavBar() {
               <Nav.Link
                 as={Link}
                 to="/resume"
+                active={location.pathname === "/resume"}
                 onClick={() => updateExpanded(false)}
               >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
+                <CgFileDocument style={{ marginBottom: "2px" }} /> {t("nav.resume")}
               </Nav.Link>
             </Nav.Item>
 
-          
-
-            <Nav.Item className="fork-btn">
-              <Button
-                href="https://github.com/zainalsalamun/portfolio-zainalsalamun"
-                target="_blank"
-                className="fork-btn-inner"
+            <Nav.Item className="language-switcher" aria-label="Language">
+              <button
+                type="button"
+                className={language === "en" ? "active" : ""}
+                onClick={() => setLanguage("en")}
+                aria-pressed={language === "en"}
               >
-                <CgGitFork style={{ fontSize: "1.2em" }} />{" "}
-                <AiFillStar style={{ fontSize: "1.1em" }} />
-              </Button>
+                EN
+              </button>
+              <button
+                type="button"
+                className={language === "id" ? "active" : ""}
+                onClick={() => setLanguage("id")}
+                aria-pressed={language === "id"}
+              >
+                ID
+              </button>
+            </Nav.Item>
+
+            <Nav.Item>
+              <a className="nav-cta" href="mailto:zainalsalamun@gmail.com">
+                {t("nav.contact")} <AiOutlineArrowUp />
+              </a>
             </Nav.Item>
           </Nav>
         </Navbar.Collapse>
