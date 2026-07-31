@@ -1,39 +1,47 @@
 import React from "react";
 import Card from "react-bootstrap/Card";
 import { ImPointRight } from "react-icons/im";
+import { useLanguage } from "../../context/LanguageContext";
 
 function AboutCard() {
+  const { t } = useLanguage();
+
   return (
     <Card className="quote-card-view">
       <Card.Body>
         <blockquote className="blockquote mb-0">
           <p style={{ textAlign: "justify" }}>
-            Hi Everyone, I am <span className="purple">Zainal Salamun </span>
-            from <span className="purple"> Jakarta, Indonesia.</span>
+            {t("about.greeting")}{" "}
+            <span className="purple">Zainal Salamun</span>,{" "}
+            {t("about.identity")}{" "}
+            <span className="purple">Jakarta, Indonesia.</span>
             <br />
-            I am currently employed as a Android developer at PT. Buana Varia Komputama.
+            {t("about.currentPrefix")}{" "}
+            <span className="purple">
+              {t("about.currentRole")}
+            </span>
+            , {t("about.currentSuffix")}
             <br />
-            I currently work at Binar Academy as a Flutter Developer
-            <br />
-            I have completed Informatika Engineering at STMIK Akakom.
-            <br />
-            <br />
-            As an experienced Android and Flutter developer with over 7 years of experience in an IT consultant company, I have a strong foundation in Object-Oriented Programming and problem-solving skills.
-            I am enthusiastic about implementing SOLID principles which can make the process of developing and maintaining code more efficient and reduce boilerplate codes.
-            I have the capability to either develop an Android app from scratch or re-design the architecture to be more maintainable and scalable.
+            {t("about.education")}
             <br />
             <br />
-            Apart from coding, some other activities that I love to do!
+            {t("about.experience")}
+            <br />
+            <br />
+            {t("about.architecture")}
+            <br />
+            <br />
+            {t("about.activities")}
           </p>
           <ul>
             <li className="about-activity">
-              <ImPointRight /> Futsal, Football, running
+              <ImPointRight /> {t("about.sports")}
             </li>
             <li className="about-activity">
-              <ImPointRight /> Reading books
+              <ImPointRight /> {t("about.reading")}
             </li>
             <li className="about-activity">
-              <ImPointRight /> Travelling
+              <ImPointRight /> {t("about.travel")}
             </li>
           </ul>
 
