@@ -3,20 +3,43 @@ import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
+import { useLanguage } from "../../context/LanguageContext";
 
 function ProjectCards(props) {
+  const { t } = useLanguage();
+  const projectInitials = props.title
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+
   return (
     <Card className="project-card-view">
-      <Card.Img variant="top" src={props.imgPath} alt="card-img" />
+      {props.imgPath ? (
+        <Card.Img variant="top" src={props.imgPath} alt={`${props.title} preview`} />
+      ) : (
+        <div className={`project-cover project-cover-${props.coverTone || "navy"}`}>
+          <span>{props.sourceLabel || t("projects.eyebrow")}</span>
+          <strong>{projectInitials}</strong>
+          <small>{props.tech}</small>
+        </div>
+      )}
       <Card.Body>
+        <span className="project-eyebrow">
+          {props.sourceLabel || t("projects.eyebrow")}
+        </span>
         <Card.Title>{props.title}</Card.Title>
+        {props.tech && <div className="project-tech">{props.tech}</div>}
         <Card.Text style={{ textAlign: "justify" }}>
           {props.description}
         </Card.Text>
-        <Button variant="primary" href={props.ghLink} target="_blank">
-          <BsGithub /> &nbsp;
-          {props.isBlog ? "Blog" : "GitHub"}
-        </Button>
+        <div className="project-links">
+          {props.ghLink && (
+            <Button variant="primary" href={props.ghLink} target="_blank" rel="noreferrer">
+              <BsGithub /> &nbsp;
+              {props.isBlog ? "Blog" : t("projects.source")}
+            </Button>
+          )}
         {"\n"}
         {"\n"}
 
@@ -27,12 +50,14 @@ function ProjectCards(props) {
             variant="primary"
             href={props.demoLink}
             target="_blank"
+            rel="noreferrer"
             style={{ marginLeft: "10px" }}
           >
             <CgWebsite /> &nbsp;
-            {"Demo"}
+            {props.demoLabel || t("projects.demo")}
           </Button>
         )}
+        </div>
       </Card.Body>
     </Card>
   );
