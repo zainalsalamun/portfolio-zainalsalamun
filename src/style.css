@@ -679,6 +679,115 @@ button:focus,
   object-position: top;
 }
 
+.project-cover {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  width: calc(100% - 1.5rem);
+  height: 235px;
+  margin: 0.75rem;
+  padding: 1.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 14px;
+  color: var(--white);
+  background: var(--navy);
+  isolation: isolate;
+}
+
+.project-cover::before,
+.project-cover::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  content: "";
+}
+
+.project-cover::before {
+  top: -48px;
+  right: -24px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid currentColor;
+  opacity: 0.24;
+}
+
+.project-cover::after {
+  right: 52px;
+  bottom: -72px;
+  width: 145px;
+  height: 145px;
+  background: currentColor;
+  opacity: 0.09;
+}
+
+.project-cover > span {
+  align-self: flex-start;
+  padding: 0.38rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.project-cover > strong {
+  font-size: 4.3rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 0.9;
+}
+
+.project-cover > small {
+  max-width: 85%;
+  color: inherit;
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+.project-cover-lime {
+  color: var(--navy);
+  background: var(--accent);
+}
+
+.project-cover-ocean {
+  background: linear-gradient(135deg, #056b78, #0f2d3d);
+}
+
+.project-cover-violet {
+  background: linear-gradient(135deg, #7153d6, #24234c);
+}
+
+.project-cover-coral {
+  background: linear-gradient(135deg, #ef765f, #703945);
+}
+
+.project-cover-sky {
+  background: linear-gradient(135deg, #2489c5, #193b66);
+}
+
+.project-cover-amber {
+  color: var(--navy);
+  background: linear-gradient(135deg, #ffc857, #ef8b3d);
+}
+
+.project-cover-rail {
+  background: linear-gradient(135deg, #e66c28, #244b76);
+}
+
+.project-cover-paper {
+  color: var(--navy);
+  background: linear-gradient(135deg, #f5efe1, #d7e1d5);
+}
+
+.project-cover-mint {
+  color: var(--navy);
+  background: linear-gradient(135deg, #74d5ad, #d3f2b7);
+}
+
 .project-card-view .card-body {
   display: flex;
   flex-direction: column;
@@ -694,6 +803,14 @@ button:focus,
   font-size: 1.35rem;
   font-weight: 750;
   letter-spacing: -0.025em;
+}
+
+.project-tech {
+  margin-top: 0.15rem;
+  color: var(--accent-dark);
+  font-size: 0.65rem;
+  font-weight: 750;
+  line-height: 1.45;
 }
 
 .project-card-view .card-text {
