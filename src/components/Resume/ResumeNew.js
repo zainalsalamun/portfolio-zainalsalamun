@@ -2,14 +2,16 @@ import React, { useState, useEffect } from "react";
 import { Container, Row } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Particle from "../Particle";
-import pdf from "../../Assets/../Assets/cvzainalsalamun2024v6.pdf";
+import pdf from "../../Assets/zainal_salamun_cv.pdf";
 import { AiOutlineDownload } from "react-icons/ai";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import { useLanguage } from "../../context/LanguageContext";
 pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
 
 
 function ResumeNew() {
+  const { t } = useLanguage();
   const [width, setWidth] = useState(window.innerWidth);
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
@@ -20,11 +22,6 @@ function ResumeNew() {
       setNumPages(pdfDoc_.numPages);
     });
   }, []);
-
-  const handlePageChange = (event) => {
-    const newPageNumber = event.target.value;
-    setPageNumber(newPageNumber);
-  };
 
   return (
     <div>
@@ -38,7 +35,7 @@ function ResumeNew() {
             style={{ maxWidth: "250px" }}
           >
             <AiOutlineDownload />
-            &nbsp;Download CV
+            &nbsp;{t("resume.download")}
           </Button>
         </Row>
 
@@ -56,17 +53,17 @@ function ResumeNew() {
                 onClick={() => setPageNumber(pageNumber - 1)}
                 disabled={pageNumber === 1}
               >
-                Previous
+                {t("resume.previous")}
               </Button>
               <div className="mx-2">
-                Page {pageNumber} of {numPages}
+                {t("resume.page")} {pageNumber} {t("resume.of")} {numPages}
               </div>
               <Button
                 variant="primary"
                 onClick={() => setPageNumber(pageNumber + 1)}
                 disabled={pageNumber === numPages}
               >
-                Next
+                {t("resume.next")}
               </Button>
               <div className="mx-3"></div>
               <Button
@@ -76,7 +73,7 @@ function ResumeNew() {
                 style={{ maxWidth: "250px" }}
               >
                 <AiOutlineDownload />
-                &nbsp;Download CV
+                &nbsp;{t("resume.download")}
               </Button>
             </div>
           )}
