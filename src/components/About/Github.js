@@ -1,34 +1,56 @@
 import React from "react";
 import GitHubCalendar from "react-github-calendar";
-import { Row } from "react-bootstrap";
 import { useLanguage } from "../../context/LanguageContext";
+
+const githubTheme = {
+  level0: "#ebedf0",
+  level1: "#9be9a8",
+  level2: "#40c463",
+  level3: "#30a14e",
+  level4: "#216e39",
+};
 
 function Github() {
   const { t } = useLanguage();
 
   return (
-    <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-      <h1 className="project-heading" style={{ paddingBottom: "20px" }}>
+    <section className="github-activity">
+      <h1 className="project-heading">
         {t("about.code")}
       </h1>
-      <a
-        href="https://github.com/zainalsalamun"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ textDecoration: "none" }}
-      >
-        <GitHubCalendar
-          username="zainalsalamun"
-          blockSize={15}
-          blockMargin={5}
-          color="#5564f5"
-          fontSize={16}
-        />
-        <p style={{ textAlign: "center", fontSize: "1.2em" }}>
-          {t("about.github")} <i className="fa fa-arrow-right" />
-        </p>
-      </a>
-    </Row>
+
+      <div className="github-calendar-card">
+        <div className="github-calendar-meta">
+          <span className="github-live-label">
+            <span aria-hidden="true" />
+            {t("about.githubActivity")}
+          </span>
+          <strong>@zainalsalamun</strong>
+        </div>
+
+        <a
+          className="github-calendar-link"
+          href="https://github.com/zainalsalamun"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div className="github-calendar-scroll">
+            <GitHubCalendar
+              username="zainalsalamun"
+              blockSize={15}
+              blockMargin={5}
+              fontSize={16}
+              theme={githubTheme}
+              labels={{ totalCount: t("about.contributions") }}
+            />
+          </div>
+
+          <span className="github-profile-link">
+            {t("about.github")} <i className="fa fa-arrow-right" />
+          </span>
+        </a>
+      </div>
+    </section>
   );
 }
 
