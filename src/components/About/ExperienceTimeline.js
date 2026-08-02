@@ -13,18 +13,30 @@ const experiences = [
     highlights: {
       en: [
         "Developing the Masjid Sejuta Pemuda Phase 3 mobile application as a Flutter developer.",
+        "Engineering MSPay/Xendit payment flows for donations and infaq, Event and Kajian registration, wallet top-ups, and Coffee Bar/POS checkout.",
+        "Building payment-channel selection, QRIS, Virtual Account and manual-transfer handling, expiry countdowns, status recovery, and unified transaction history.",
         "Delivering the Exam and Certification modules end-to-end, including automatic digital certificate generation and download.",
         "Extending the Jamaah Subscription system with family packages and the supporting user flows.",
         "Designing the light/dark theme foundation and redesigning the home page, navigation, and critical components with glassmorphism.",
       ],
       id: [
         "Mengembangkan aplikasi Masjid Sejuta Pemuda Fase 3 sebagai Flutter developer.",
+        "Membangun flow pembayaran MSPay/Xendit untuk donasi dan infaq, registrasi Event dan Kajian, top-up wallet, serta checkout Coffee Bar/POS.",
+        "Mengembangkan pemilihan channel pembayaran, QRIS, Virtual Account dan transfer manual, countdown kedaluwarsa, status recovery, serta riwayat transaksi terpadu.",
         "Mengembangkan Modul Ujian dan Sertifikasi secara end-to-end, termasuk pembuatan dan pengunduhan sertifikat digital otomatis.",
         "Mengembangkan sistem Jemaah Subscription dengan paket keluarga beserta alur pengguna pendukungnya.",
         "Merancang fondasi light/dark theme serta melakukan redesign halaman utama, navigasi, dan komponen penting dengan glassmorphism.",
       ],
     },
-    stack: ["Flutter", "BLoC/Cubit", "ObjectBox", "Freezed", "Dio"],
+    stack: [
+      "Flutter",
+      "BLoC/Cubit",
+      "MSPay/Xendit",
+      "ObjectBox",
+      "Freezed",
+      "GetIt/Injectable",
+      "Dio",
+    ],
     portfolioTitle: {
       en: "Published Masjid Sejuta Pemuda application",
       id: "Aplikasi Masjid Sejuta Pemuda yang telah diterbitkan",
@@ -33,8 +45,8 @@ const experiences = [
       {
         name: "Masjid Sejuta Pemuda · Android",
         description: {
-          en: "Islamic community, worship, donation, subscription, exam, and certification application.",
-          id: "Aplikasi komunitas Islam, ibadah, donasi, subscription, ujian, dan sertifikasi.",
+          en: "Islamic community application with integrated payments, donations, subscriptions, exams, and certification.",
+          id: "Aplikasi komunitas Islam dengan pembayaran, donasi, subscription, ujian, dan sertifikasi terintegrasi.",
         },
         href: "https://play.google.com/store/apps/details?id=com.hawnan.msp",
       },
