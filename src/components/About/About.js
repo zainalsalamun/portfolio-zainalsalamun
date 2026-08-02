@@ -1,11 +1,12 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import Particle from "../Particle";
-import Github from "./Github";
 import Techstack from "./Techstack";
 import Aboutcard from "./AboutCard";
 import laptopImg from "../../Assets/about.svg";
 import Toolstack from "./Toolstack";
+import { CurrentFocus } from "./GithubHighlights";
+import ExperienceTimeline from "./ExperienceTimeline";
 import { useLanguage } from "../../context/LanguageContext";
 
 function About() {
@@ -37,6 +38,11 @@ function About() {
             <img src={laptopImg} alt="about" className="img-fluid" />
           </Col>
         </Row>
+
+        <CurrentFocus />
+
+        <ExperienceTimeline />
+
         <h1 className="project-heading">
           {t("about.skills")}
         </h1>
@@ -49,7 +55,6 @@ function About() {
         
         <Toolstack />
 
-        <Github />
       </Container>
     </Container>
   );
