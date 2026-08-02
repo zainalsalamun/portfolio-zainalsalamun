@@ -618,6 +618,7 @@ button:focus,
 /* Shared page sections */
 .project-section,
 .about-section,
+.github-section,
 .resume-section {
   position: relative;
   min-height: 100vh;
@@ -629,6 +630,7 @@ button:focus,
 
 .project-section > .container,
 .about-section > .container,
+.github-section > .container,
 .resume-section > .row,
 .resume-section > .resume {
   position: relative;
@@ -889,22 +891,355 @@ button:focus,
 }
 
 .about-section .project-heading {
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   text-align: center;
-  font-size: clamp(2.2rem, 3.5vw, 3.6rem) !important;
+  font-size: clamp(1.8rem, 2.7vw, 2.7rem) !important;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  color: var(--accent-dark);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.current-focus {
+  display: grid;
+  max-width: 1100px;
+  margin: 1rem auto 4rem;
+  padding: 1.65rem 1.8rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: 2rem;
+  border: 1px solid rgba(199, 255, 74, 0.52);
+  border-radius: 20px;
+  background: var(--navy);
+}
+
+.current-focus h2,
+.featured-github h2 {
+  margin: 0.45rem 0 0;
+  color: var(--ink);
+  font-size: clamp(1.65rem, 2.5vw, 2.45rem);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.current-focus h2 {
+  color: var(--white);
+}
+
+.current-focus p {
+  max-width: 650px;
+  margin: 0.75rem 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.current-focus-tags {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.current-focus-tags span {
+  padding: 0.48rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.experience-section {
+  max-width: 1100px;
+  margin: 0 auto 4.5rem;
+}
+
+.experience-header {
+  display: grid;
+  margin-bottom: 1.6rem;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.75fr);
+  align-items: end;
+  gap: 2rem;
+}
+
+.experience-header .section-eyebrow {
+  grid-column: 1 / -1;
+  margin-bottom: -1.5rem;
+}
+
+.experience-header h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  font-weight: 680;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.experience-header > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.experience-timeline {
+  position: relative;
+}
+
+.experience-timeline::before {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 23px;
+  width: 1px;
+  background: var(--line);
+  content: "";
+}
+
+.experience-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.experience-item + .experience-item {
+  margin-top: 0.85rem;
+}
+
+.experience-rail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding-top: 1.25rem;
+  justify-content: center;
+}
+
+.experience-rail span {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(199, 255, 74, 0.72);
+  border-radius: 50%;
+  color: var(--navy);
+  background: var(--accent);
+  font-size: 0.55rem;
+  font-weight: 850;
+}
+
+.experience-card {
+  padding: 1.3rem 1.4rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 254, 248, 0.58);
+  transition: 0.25s ease;
+}
+
+.experience-card:hover {
+  border-color: rgba(112, 148, 37, 0.45);
+  background: var(--white);
+  transform: translateX(4px);
+}
+
+.experience-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.experience-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.experience-card-header p {
+  margin: 0.25rem 0 0;
+  color: var(--accent-dark);
+  font-size: 0.68rem;
+  font-weight: 750;
+}
+
+.experience-card time {
+  flex: 0 0 auto;
+  padding: 0.42rem 0.65rem;
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(12, 29, 39, 0.06);
+  font-size: 0.6rem;
+  font-weight: 750;
+}
+
+.experience-card ul {
+  margin: 0.9rem 0 0;
+  padding-left: 1.05rem;
+}
+
+.experience-card li {
+  padding-left: 0.25rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.experience-card li + li {
+  margin-top: 0.25rem;
+}
+
+.experience-stack {
+  display: flex;
+  margin-top: 0.9rem;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.experience-stack span {
+  padding: 0.32rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.53rem;
+  font-weight: 700;
+}
+
+.experience-portfolio {
+  margin-top: 1.15rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--line);
+}
+
+.experience-portfolio-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.experience-portfolio-heading > strong {
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 780;
+}
+
+.experience-portfolio-heading > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-dark);
+  font-size: 0.6rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.experience-app-grid {
+  display: grid;
+  margin-top: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.experience-app-grid-single {
+  max-width: 520px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.experience-app-grid > a {
+  display: flex;
+  min-height: 82px;
+  padding: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: rgba(12, 29, 39, 0.025);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.experience-app-grid > a:hover {
+  border-color: #30a14e;
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.experience-app-grid span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.experience-app-grid strong {
+  font-size: 0.64rem;
+  font-weight: 780;
+}
+
+.experience-app-grid small {
+  color: var(--muted);
+  font-size: 0.56rem;
+  line-height: 1.45;
+}
+
+.experience-app-grid svg {
+  flex: 0 0 auto;
+  color: var(--accent-dark);
+  font-size: 0.9rem;
+}
+
+.stack-grid {
+  display: grid;
+  max-width: 960px;
+  margin: 1.35rem auto 3.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stack-grid-tools {
+  max-width: 765px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .tech-icons {
-  display: grid !important;
-  min-height: 120px;
-  margin: 0.75rem !important;
-  padding: 1rem !important;
-  place-items: center;
+  display: flex !important;
+  min-height: 92px;
+  margin: 0 !important;
+  padding: 0.85rem 0.65rem !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 15px;
   background: rgba(255, 254, 248, 0.5);
-  font-size: 3.5rem;
   transition: 0.25s ease;
+}
+
+.tech-icon-glyph {
+  display: grid;
+  place-items: center;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.tech-icon-label {
+  margin-top: 0.55rem;
+  color: var(--ink);
+  font-size: 0.66rem;
+  font-weight: 750;
+  letter-spacing: 0.035em;
 }
 
 .tech-icons:hover {
@@ -917,6 +1252,252 @@ button:focus,
 .react-activity-calendar {
   max-width: 100%;
   color: var(--ink) !important;
+}
+
+.github-activity {
+  display: flex;
+  padding: 0 0 1rem;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* GitHub */
+.github-page-header {
+  max-width: 850px;
+  margin-bottom: 4.5rem;
+}
+
+.github-page-header h1 {
+  margin: 0.7rem 0 0;
+  color: var(--ink);
+  font-size: clamp(2.8rem, 5.3vw, 5.3rem);
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+.github-page-header h1 strong {
+  color: var(--accent-dark);
+  font-weight: inherit;
+}
+
+.github-page-header p {
+  max-width: 650px;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.github-section .featured-github {
+  margin-top: 0;
+}
+
+.featured-github {
+  max-width: 1100px;
+  margin: 1rem auto 4.5rem;
+}
+
+.featured-github-heading {
+  display: flex;
+  margin-bottom: 1.35rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.featured-github-heading > p {
+  max-width: 430px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.featured-repo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.featured-repo-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 285px;
+  padding: 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 254, 248, 0.58);
+}
+
+.featured-repo-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: #30a14e;
+  content: "";
+}
+
+.featured-repo-blue::before {
+  background: #4285f4;
+}
+
+.featured-repo-coral::before {
+  background: #f26b5b;
+}
+
+.featured-repo-topline {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.featured-repo-topline svg {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.featured-repo-card h3 {
+  margin: 1.15rem 0 0.6rem;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.featured-repo-card > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.65;
+}
+
+.featured-repo-tech {
+  display: flex;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.featured-repo-tech span {
+  padding: 0.32rem 0.5rem;
+  border-radius: 999px;
+  color: var(--ink);
+  background: rgba(12, 29, 39, 0.06);
+  font-size: 0.55rem;
+  font-weight: 700;
+}
+
+.featured-repo-card > a {
+  position: absolute;
+  right: 1.35rem;
+  bottom: 1.25rem;
+  left: 1.35rem;
+  display: flex;
+  padding-top: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.68rem;
+  font-weight: 780;
+  text-decoration: none;
+}
+
+.featured-repo-card > a svg {
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.featured-repo-card > a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.github-calendar-card {
+  width: min(100%, 1100px);
+  margin-top: 1.35rem;
+  padding: 1.35rem 1.5rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 254, 248, 0.58);
+}
+
+.github-calendar-meta {
+  display: flex;
+  margin-bottom: 1.15rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.035em;
+}
+
+.github-calendar-meta strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.github-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: uppercase;
+}
+
+.github-live-label > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #30a14e;
+  box-shadow: 0 0 0 4px rgba(48, 161, 78, 0.13);
+}
+
+.github-calendar-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.github-calendar-scroll {
+  overflow-x: auto;
+  width: 100%;
+  padding: 0.25rem 0 0.5rem;
+}
+
+.github-calendar-scroll .react-activity-calendar {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.github-profile-link {
+  display: inline-flex;
+  margin-top: 0.9rem;
+  padding: 0.62rem 0.9rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 0.72rem;
+  font-weight: 750;
+  transition: 0.2s ease;
+}
+
+.github-calendar-link:hover .github-profile-link {
+  border-color: #30a14e;
+  color: #216e39;
+  transform: translateY(-2px);
 }
 
 /* Resume */
@@ -1022,6 +1603,15 @@ button:focus,
   .myAvtar {
     margin-top: 3rem !important;
   }
+
+  .current-focus {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .current-focus-tags {
+    justify-content: flex-start;
+  }
 }
 
 @media (max-width: 767px) {
@@ -1105,6 +1695,7 @@ button:focus,
 
   .project-section,
   .about-section,
+  .github-section,
   .resume-section {
     padding-top: 8rem !important;
   }
@@ -1117,10 +1708,111 @@ button:focus,
     padding-top: 1rem !important;
   }
 
+  .github-page-header {
+    margin-bottom: 3.25rem;
+  }
+
+  .current-focus {
+    margin-bottom: 3rem;
+    padding: 1.35rem;
+  }
+
+  .experience-section {
+    margin-bottom: 3.5rem;
+  }
+
+  .experience-header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .experience-header .section-eyebrow {
+    grid-column: auto;
+    margin-bottom: 0;
+  }
+
+  .experience-item {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .experience-timeline::before {
+    left: 16px;
+  }
+
+  .experience-rail span {
+    width: 30px;
+    height: 30px;
+  }
+
+  .experience-card {
+    padding: 1.1rem;
+  }
+
+  .experience-card-header {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .experience-card time {
+    align-self: flex-start;
+  }
+
+  .experience-portfolio-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .experience-app-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-github {
+    margin-bottom: 3.5rem;
+  }
+
+  .featured-github-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .featured-repo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-repo-card {
+    min-height: 270px;
+  }
+
+  .github-calendar-card {
+    padding: 1.1rem 0.85rem 1rem;
+  }
+
+  .github-calendar-meta {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+  }
+
+  .stack-grid {
+    margin-bottom: 2.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
   .tech-icons {
-    min-height: 86px;
-    margin: 0.35rem !important;
-    font-size: 2.4rem;
+    min-height: 82px;
+    padding: 0.7rem 0.45rem !important;
+  }
+
+  .tech-icon-glyph {
+    font-size: 1.9rem;
+  }
+
+  .tech-icon-label {
+    margin-top: 0.45rem;
+    font-size: 0.58rem;
   }
 
   .footer {
