@@ -25,6 +25,28 @@ const experiences = [
       ],
     },
     stack: ["Flutter", "BLoC/Cubit", "ObjectBox", "Freezed", "Dio"],
+    portfolioTitle: {
+      en: "Published Masjid Sejuta Pemuda application",
+      id: "Aplikasi Masjid Sejuta Pemuda yang telah diterbitkan",
+    },
+    portfolio: [
+      {
+        name: "Masjid Sejuta Pemuda · Android",
+        description: {
+          en: "Islamic community, worship, donation, subscription, exam, and certification application.",
+          id: "Aplikasi komunitas Islam, ibadah, donasi, subscription, ujian, dan sertifikasi.",
+        },
+        href: "https://play.google.com/store/apps/details?id=com.hawnan.msp",
+      },
+      {
+        name: "Masjid Sejuta Pemuda · iOS",
+        description: {
+          en: "The iOS release of the Masjid Sejuta Pemuda mobile experience.",
+          id: "Versi iOS dari pengalaman mobile Masjid Sejuta Pemuda.",
+        },
+        href: "https://apps.apple.com/id/app/masjid-sejuta-pemuda/id6777368076?l=id",
+      },
+    ],
   },
   {
     company: "Yokke",
@@ -95,6 +117,20 @@ const experiences = [
       ],
     },
     stack: ["Flutter", "GetX", "Dio", "Geolocation", "Camera"],
+    portfolioTitle: {
+      en: "Published HR application",
+      id: "Aplikasi HR yang telah diterbitkan",
+    },
+    portfolio: [
+      {
+        name: "EZYHRM · Android",
+        description: {
+          en: "A mobile HRMS for workforce management, attendance, leave, reimbursement, payslips, and timesheets.",
+          id: "HRMS mobile untuk tenaga kerja, absensi, cuti, reimbursement, slip gaji, dan timesheet.",
+        },
+        href: "https://play.google.com/store/apps/details?id=com.ezyhr.ezyhr_mobile_apps",
+      },
+    ],
   },
   {
     company: "Buana Varia Komputama",
@@ -117,6 +153,10 @@ const experiences = [
       ],
     },
     stack: ["Android", "Java", "REST API", "Healthcare"],
+    portfolioTitle: {
+      en: "Hospital reservation portfolio",
+      id: "Portofolio aplikasi reservasi rumah sakit",
+    },
     portfolio: [
       {
         name: "Palma RSUD Kota Bogor",
@@ -125,6 +165,70 @@ const experiences = [
           id: "Reservasi rumah sakit, jadwal dokter, riwayat kunjungan, dan informasi medis pasien.",
         },
         href: "https://play.google.com/store/apps/dev?id=5296606901092369555",
+      },
+      {
+        name: "Reservasi RS Balaraja",
+        description: {
+          en: "Online reservations, doctor schedules, medical resumes, and electronic prescriptions.",
+          id: "Reservasi online, jadwal dokter, resume medis, dan resep elektronik.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservbalaraja",
+      },
+      {
+        name: "TARTIMAH RS CIMACAN",
+        description: {
+          en: "Online reservations, doctor schedules, medical summaries, and bed occupancy information.",
+          id: "Reservasi online, jadwal dokter, resume medis, dan informasi ketersediaan tempat tidur.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservcimacan",
+      },
+      {
+        name: "RAOS · Reservasi RS Sayang",
+        description: {
+          en: "Patient reservations, doctor schedules, medical resumes, and bed information.",
+          id: "Reservasi pasien, jadwal dokter, resume medis, dan informasi tempat tidur.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservsayang",
+      },
+      {
+        name: "Reservasi RSDP KabSerang",
+        description: {
+          en: "Online reservations, doctor schedules, medical summaries, and hospital information.",
+          id: "Reservasi online, jadwal dokter, resume medis, dan informasi rumah sakit.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservserang",
+      },
+      {
+        name: "Reservasi Permata Medika",
+        description: {
+          en: "General and BPJS reservations, room information, and doctor schedules.",
+          id: "Reservasi umum dan BPJS, informasi ruang rawat, serta jadwal dokter.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservpermatamedika",
+      },
+      {
+        name: "SiPintar RS Annisa",
+        description: {
+          en: "Mobile online registration, doctor schedules, and bed occupancy information.",
+          id: "Pendaftaran online mobile, jadwal dokter, dan informasi ketersediaan tempat tidur.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservannisa",
+      },
+      {
+        name: "Reservasi RSUD Tobelo",
+        description: {
+          en: "General and BPJS reservations, doctor schedules, and bed usage information.",
+          id: "Reservasi umum dan BPJS, jadwal dokter, dan informasi pemakaian tempat tidur.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservtobelo",
+      },
+      {
+        name: "Reservasi RS Dr Pirngadi",
+        description: {
+          en: "Mobile outpatient registration, doctor schedules, and bed usage information.",
+          id: "Pendaftaran rawat jalan mobile, jadwal dokter, dan informasi pemakaian tempat tidur.",
+        },
+        href: "https://play.google.com/store/apps/details?id=bvk.reservpirngadi",
       },
     ],
   },
@@ -172,13 +276,18 @@ function ExperienceTimeline() {
               {experience.portfolio && (
                 <div className="experience-portfolio">
                   <div className="experience-portfolio-heading">
-                    <strong>{t("experience.publishedApps")}</strong>
+                    <strong>
+                      {experience.portfolioTitle?.[language] ||
+                        t("experience.publishedApps")}
+                    </strong>
                   </div>
 
                   <div
                     className={`experience-app-grid${
                       experience.portfolio.length === 1
                         ? " experience-app-grid-single"
+                        : experience.portfolio.length === 2
+                        ? " experience-app-grid-double"
                         : ""
                     }`}
                   >
