@@ -11,6 +11,7 @@ import {
 } from "react-icons/ai";
 import { CgFileDocument } from "react-icons/cg";
 import { FaGithub } from "react-icons/fa";
+import { FiAward } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
 
 function NavBar() {
@@ -80,6 +81,17 @@ function NavBar() {
                   style={{ marginBottom: "2px" }}
                 />{" "}
                 {t("nav.projects")}
+              </Nav.Link>
+            </Nav.Item>
+
+            <Nav.Item>
+              <Nav.Link
+                as={Link}
+                to="/certifications"
+                active={location.pathname === "/certifications"}
+                onClick={() => updateExpanded(false)}
+              >
+                <FiAward style={{ marginBottom: "2px" }} /> {t("nav.certifications")}
               </Nav.Link>
             </Nav.Item>
 
