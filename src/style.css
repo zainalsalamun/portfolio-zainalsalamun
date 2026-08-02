@@ -619,6 +619,7 @@ button:focus,
 .project-section,
 .about-section,
 .github-section,
+.certifications-page,
 .resume-section {
   position: relative;
   min-height: 100vh;
@@ -631,6 +632,7 @@ button:focus,
 .project-section > .container,
 .about-section > .container,
 .github-section > .container,
+.certifications-page > .container,
 .resume-section > .row,
 .resume-section > .resume {
   position: relative;
@@ -1205,6 +1207,212 @@ button:focus,
   font-size: 0.9rem;
 }
 
+.certifications-section {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.certifications-header {
+  display: grid;
+  margin-bottom: 1.4rem;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.75fr);
+  align-items: end;
+  gap: 2rem;
+}
+
+.certifications-header h2 {
+  margin: 0.5rem 0 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.2vw, 3.25rem);
+  font-weight: 680;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.certifications-summary {
+  display: flex;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.certifications-summary span {
+  padding: 0.38rem 0.58rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 254, 248, 0.5);
+  font-size: 0.53rem;
+  font-weight: 700;
+}
+
+.certifications-summary strong {
+  color: var(--ink);
+  font-weight: 820;
+}
+
+.certifications-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.certifications-intro a {
+  display: inline-flex;
+  margin-top: 0.7rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent-dark);
+  font-size: 0.64rem;
+  font-weight: 780;
+  text-decoration: none;
+}
+
+.certifications-intro a svg {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.certifications-intro a:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.certification-year-group + .certification-year-group {
+  margin-top: 2rem;
+}
+
+.certification-year-heading {
+  display: flex;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.55rem;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.certification-year-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.certification-year-heading span {
+  color: var(--muted);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.certification-card {
+  display: grid;
+  min-height: 150px;
+  padding: 1.15rem;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 254, 248, 0.58);
+  transition: 0.22s ease;
+}
+
+.certification-card:hover {
+  border-color: rgba(112, 148, 37, 0.45);
+  background: var(--white);
+  transform: translateY(-3px);
+}
+
+.certification-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--navy);
+  background: var(--accent);
+}
+
+.certification-mark svg {
+  font-size: 1rem;
+}
+
+.certification-mark span {
+  margin-top: -0.6rem;
+  font-size: 0.43rem;
+  font-weight: 850;
+  letter-spacing: 0.06em;
+}
+
+.certification-content h4 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.certification-content > p {
+  margin: 0.3rem 0 0;
+  color: var(--accent-dark);
+  font-size: 0.62rem;
+  font-weight: 750;
+}
+
+.certification-meta {
+  display: flex;
+  margin-top: 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.certification-meta span {
+  padding: 0.28rem 0.45rem;
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(12, 29, 39, 0.055);
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+.certification-content small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.5rem;
+  line-height: 1.4;
+}
+
+.certification-credential-link {
+  display: inline-flex;
+  margin-top: 0.65rem;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--accent-dark);
+  font-size: 0.54rem;
+  font-weight: 780;
+  text-decoration: none;
+}
+
+.certification-credential-link svg {
+  font-size: 0.78rem;
+  transition: transform 0.2s ease;
+}
+
+.certification-credential-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
 .stack-grid {
   display: grid;
   max-width: 960px;
@@ -1701,6 +1909,7 @@ button:focus,
   .project-section,
   .about-section,
   .github-section,
+  .certifications-page,
   .resume-section {
     padding-top: 8rem !important;
   }
@@ -1771,6 +1980,31 @@ button:focus,
 
   .experience-app-grid {
     grid-template-columns: 1fr;
+  }
+
+  .certifications-section {
+    margin-bottom: 0;
+  }
+
+  .certifications-header {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certification-card {
+    min-height: 0;
+    padding: 1rem;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .certification-mark {
+    width: 42px;
+    height: 42px;
   }
 
   .featured-github {
