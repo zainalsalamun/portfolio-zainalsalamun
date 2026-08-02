@@ -1,5 +1,4 @@
 import React from "react";
-import { Col, Row } from "react-bootstrap";
 import { DiUbuntu, DiWindows } from "react-icons/di";
 import {
   SiVisualstudiocode,
@@ -10,35 +9,29 @@ import {
   SiXcode,
 } from "react-icons/si";
 
+const tools = [
+  { name: "macOS", icon: <SiMacos color="#000000" /> },
+  { name: "Ubuntu", icon: <DiUbuntu color="#000000" /> },
+  { name: "Windows", icon: <DiWindows color="#007ACC" /> },
+  { name: "VS Code", icon: <SiVisualstudiocode color="#007ACC" /> },
+  { name: "Postman", icon: <SiPostman color="#F44336" /> },
+  { name: "Android Studio", icon: <SiAndroidstudio color="#3DDC84" /> },
+  { name: "Vercel", icon: <SiVercel color="#111827" /> },
+  { name: "Xcode", icon: <SiXcode color="#007ACC" /> },
+];
+
 function Toolstack() {
   return (
-    <Row style={{ justifyContent: "center", paddingBottom: "50px" }}>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiMacos color="#000000" />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiUbuntu color="#000000" />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <DiWindows color="#007ACC" />
-      </Col>  
-      <Col xs={4} md={2} className="tech-icons">
-        <SiVisualstudiocode color="#007ACC" />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiPostman color="#F44336" />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiAndroidstudio color="#3DDC84" />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiVercel color="#1DB954" />
-      </Col>
-      <Col xs={4} md={2} className="tech-icons">
-        <SiXcode color="#007ACC" />
-      </Col>
-      
-    </Row>
+    <div className="stack-grid stack-grid-tools">
+      {tools.map(({ name, icon }) => (
+        <div className="tech-icons" key={name} title={name}>
+          <span className="tech-icon-glyph" aria-hidden="true">
+            {icon}
+          </span>
+          <span className="tech-icon-label">{name}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
