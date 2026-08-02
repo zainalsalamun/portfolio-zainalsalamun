@@ -10,6 +10,7 @@ import {
   AiOutlineArrowUp,
 } from "react-icons/ai";
 import { CgFileDocument } from "react-icons/cg";
+import { FaGithub } from "react-icons/fa";
 import { useLanguage } from "../context/LanguageContext";
 
 function NavBar() {
@@ -79,6 +80,17 @@ function NavBar() {
                   style={{ marginBottom: "2px" }}
                 />{" "}
                 {t("nav.projects")}
+              </Nav.Link>
+            </Nav.Item>
+
+            <Nav.Item>
+              <Nav.Link
+                as={Link}
+                to="/github"
+                active={location.pathname === "/github"}
+                onClick={() => updateExpanded(false)}
+              >
+                <FaGithub style={{ marginBottom: "2px" }} /> {t("nav.github")}
               </Nav.Link>
             </Nav.Item>
 
