@@ -22,6 +22,18 @@ import { useLanguage } from "../../context/LanguageContext";
 
 const projects = [
   {
+    title: "Masjid Sejuta Pemuda · Phase 3",
+    en: "A production Flutter application modernization featuring MSPay/Xendit payment orchestration for donations, Event and Kajian registration, wallet top-ups, and Coffee Bar/POS; QRIS, Virtual Account and manual transfer flows; transaction history and payment recovery; Exam and Certification modules; family subscriptions; and a complete light/dark glassmorphism redesign.",
+    id: "Modernisasi aplikasi Flutter production dengan orkestrasi pembayaran MSPay/Xendit untuk donasi, registrasi Event dan Kajian, top-up wallet, serta Coffee Bar/POS; flow QRIS, Virtual Account, dan transfer manual; riwayat serta recovery pembayaran; Modul Ujian dan Sertifikasi; family subscription; dan redesign glassmorphism light/dark secara menyeluruh.",
+    tech: "Flutter • BLoC/Cubit • MSPay/Xendit • ObjectBox • Freezed",
+    sourceLabel: "Production Mobile App",
+    demoLabel: "Android",
+    demoLink: "https://play.google.com/store/apps/details?id=com.hawnan.msp",
+    iosLink:
+      "https://apps.apple.com/id/app/masjid-sejuta-pemuda/id6777368076?l=id",
+    coverTone: "mint",
+  },
+  {
     title: "IMS Mobile Application",
     en: "A production Flutter application for field operations at Yokke, covering EDC monitoring, preventive and corrective maintenance work orders, GPS-stamped photo uploads, stock opname, validation flows, and offline data synchronization.",
     id: "Aplikasi Flutter untuk operasional lapangan di Yokke yang mencakup monitoring EDC, work order preventive dan corrective maintenance, unggah foto dengan GPS, stock opname, alur validasi, serta sinkronisasi data offline.",
@@ -239,6 +251,7 @@ function Projects() {
                 coverTone={project.coverTone}
                 ghLink={project.ghLink}
                 demoLink={project.demoLink}
+                iosLink={project.iosLink}
               />
             </Col>
           ))}
