@@ -3,6 +3,7 @@ import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
+import { FaApple } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 
 function ProjectCards(props) {
@@ -55,6 +56,18 @@ function ProjectCards(props) {
           >
             <CgWebsite /> &nbsp;
             {props.demoLabel || t("projects.demo")}
+          </Button>
+        )}
+        {!props.isBlog && props.iosLink && (
+          <Button
+            variant="primary"
+            href={props.iosLink}
+            target="_blank"
+            rel="noreferrer"
+            style={{ marginLeft: "10px" }}
+          >
+            <FaApple /> &nbsp;
+            iOS
           </Button>
         )}
         </div>
