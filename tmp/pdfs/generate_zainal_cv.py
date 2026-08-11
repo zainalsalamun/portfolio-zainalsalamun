@@ -179,7 +179,7 @@ story = [
         'color="#52605F">LinkedIn</link> &nbsp;&nbsp;|&nbsp;&nbsp; '
         '<link href="https://github.com/zainalsalamun" color="#52605F">GitHub</link> '
         '&nbsp;&nbsp;|&nbsp;&nbsp; '
-        '<link href="https://portfolio-zainalsalamun.vercel.app/" '
+        '<link href="https://www.zainalsalamun.web.id/" '
         'color="#52605F">Portfolio</link>',
         contact_style,
     ),
@@ -191,8 +191,8 @@ story += section("Professional Summary")
 story += [
     Paragraph(
         "Mobile developer and software engineer with 9+ years of experience "
-        "building reliable Android and Flutter products across financial services, "
-        "healthcare, HR, and field operations. Experienced across the full product "
+        "building reliable mobile and full-stack products across financial services, "
+        "healthcare, HR, ISP operations, and field operations. Experienced across the full product "
         "lifecycle, from architecture and UI implementation to API integration, "
         "testing, release, and long-term maintenance. Focused on clean architecture, "
         "offline-first workflows, performance, and maintainable code.",
@@ -209,8 +209,8 @@ skills = [
     ],
     [
         Paragraph("<b>Platform Services</b><br/>Firebase, OneSignal, GPS, Camera", skill_style),
-        Paragraph("<b>Delivery</b><br/>SIT/UAT, TestFlight, Firebase Distribution", skill_style),
-        Paragraph("<b>Web and Tools</b><br/>React, Dio, Freezed, Git, Figma, Postman", skill_style),
+        Paragraph("<b>Delivery</b><br/>Docker, GitHub Actions, SIT/UAT, TestFlight", skill_style),
+        Paragraph("<b>Web and Backend</b><br/>React, Next.js, Node.js, Express, PostgreSQL", skill_style),
     ],
 ]
 skills_table = Table(skills, colWidths=[57.3 * mm, 57.3 * mm, 57.3 * mm])
@@ -238,6 +238,16 @@ story += job(
         "Design a comprehensive light and dark theme architecture from the foundation level, ensuring smooth visual transitions across reusable components.",
         "Lead a major UI/UX redesign of the home page, navigation, and critical components using glassmorphism to create a modern premium experience.",
         "<b>Stack:</b> Flutter, Dart, BLoC/Cubit, ObjectBox, Freezed, GetIt/Injectable, Dio, and UI/UX implementation.",
+    ],
+)
+story += job(
+    "PT Ring Media Nusantara",
+    "Full-stack Developer (Project-based)",
+    "2025 - Present",
+    [
+        "Build MyRingNet, a full-stack ISP operations platform spanning customers, partners, service packages, billing, finance, documents, support tickets, POP/Radius infrastructure, analytics, maps, and notifications.",
+        "Develop Ringnet Invoice Management with invoice and payment tracking, proof uploads, dynamic payment methods, finance records, support chat tracking, PDF/QR generation, and WhatsApp-ready billing.",
+        "Deliver secure REST APIs and responsive admin dashboards using Next.js, React, Node.js, Express, Prisma/PostgreSQL, JWT, Docker, PM2, and GitHub Actions CI/CD.",
     ],
 )
 story += job(
