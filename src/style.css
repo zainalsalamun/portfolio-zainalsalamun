@@ -787,6 +787,10 @@ button:focus,
   background: linear-gradient(135deg, #f5efe1, #d7e1d5);
 }
 
+.project-cover-ringnet {
+  background: linear-gradient(135deg, #0b6fa4, #102d46 58%, #0b1824);
+}
+
 .project-cover-mint {
   color: var(--navy);
   background: linear-gradient(135deg, #74d5ad, #d3f2b7);
@@ -832,6 +836,7 @@ button:focus,
 .project-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: auto;
 }
