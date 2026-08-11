@@ -61,6 +61,76 @@ const experiences = [
     ],
   },
   {
+    company: "PT Ring Media Nusantara",
+    role: {
+      en: "Full-stack Developer · Project-based",
+      id: "Full-stack Developer · Berbasis proyek",
+    },
+    period: { en: "2025 — Present", id: "2025 — Sekarang" },
+    highlights: {
+      en: [
+        "Building MyRingNet, a full-stack ISP operations platform for customers, companies and partners, service packages, billing, payments, finance, documents, support tickets, and operational reporting.",
+        "Implementing ISP infrastructure modules for POP locations, Radius NAS and routers, authentication profiles, user sessions, histories, daily usage analytics, maps, dashboards, and notifications.",
+        "Developing Ringnet Invoice Management with invoice lifecycle and payment tracking, proof-of-transfer uploads, dynamic bank/e-wallet/QRIS methods, finance records, customer support chat tracking, and multi-role staff access.",
+        "Delivering REST APIs and responsive admin experiences with authentication, validation, file handling, PDF/QR generation, WhatsApp-ready billing, structured logging, and production health checks.",
+        "Supporting production delivery using Docker, PM2, PostgreSQL migrations, GitHub Actions CI/CD, and VPS deployment workflows.",
+      ],
+      id: [
+        "Mengembangkan MyRingNet, platform operasional ISP full-stack untuk pelanggan, perusahaan dan mitra, paket layanan, billing, pembayaran, keuangan, dokumen, support ticket, serta laporan operasional.",
+        "Membangun modul infrastruktur ISP untuk lokasi POP, Radius NAS dan router, profil autentikasi, sesi pengguna, riwayat, analytics penggunaan harian, peta, dashboard, dan notifikasi.",
+        "Mengembangkan Ringnet Invoice Management dengan lifecycle invoice dan pembayaran, unggah bukti transfer, metode bank/e-wallet/QRIS dinamis, pencatatan keuangan, support chat tracking, dan akses staf multi-role.",
+        "Menyediakan REST API dan admin web responsif dengan autentikasi, validasi, file handling, PDF/QR, tagihan siap WhatsApp, structured logging, serta production health check.",
+        "Mendukung delivery production menggunakan Docker, PM2, migrasi PostgreSQL, GitHub Actions CI/CD, dan deployment VPS.",
+      ],
+    },
+    stack: [
+      "Next.js/React",
+      "Node.js/Express",
+      "PostgreSQL",
+      "Prisma",
+      "JWT",
+      "Docker",
+    ],
+    portfolioTitle: {
+      en: "ISP management products",
+      id: "Produk manajemen ISP",
+    },
+    portfolio: [
+      {
+        name: "MyRingNet · Frontend",
+        description: {
+          en: "Next.js admin dashboard for end-to-end ISP operations.",
+          id: "Admin dashboard Next.js untuk operasional ISP end-to-end.",
+        },
+        href: "https://github.com/zainalsalamun/my-ringnet-frontend",
+      },
+      {
+        name: "MyRingNet · Backend",
+        description: {
+          en: "Modular Express, Prisma, and PostgreSQL REST API.",
+          id: "REST API modular berbasis Express, Prisma, dan PostgreSQL.",
+        },
+        href: "https://github.com/zainalsalamun/my-ringnet-backend",
+      },
+      {
+        name: "Ringnet Invoice · Frontend",
+        description: {
+          en: "Responsive billing dashboard with PDF, QR, and WhatsApp workflows.",
+          id: "Dashboard billing responsif dengan alur PDF, QR, dan WhatsApp.",
+        },
+        href: "https://github.com/zainalsalamun/invoice-web",
+      },
+      {
+        name: "Ringnet Invoice · Backend",
+        description: {
+          en: "Secure billing, customer, finance, and support REST API.",
+          id: "REST API aman untuk billing, pelanggan, keuangan, dan support.",
+        },
+        href: "https://github.com/zainalsalamun/ringnet-invoice-backend",
+      },
+    ],
+  },
+  {
     company: "Yokke",
     role: {
       en: "Assistant Manager · Mobile Developer",
