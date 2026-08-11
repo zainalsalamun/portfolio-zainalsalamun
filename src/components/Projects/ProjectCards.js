@@ -38,7 +38,18 @@ function ProjectCards(props) {
           {props.ghLink && (
             <Button variant="primary" href={props.ghLink} target="_blank" rel="noreferrer">
               <BsGithub /> &nbsp;
-              {props.isBlog ? "Blog" : t("projects.source")}
+              {props.ghLabel || (props.isBlog ? "Blog" : t("projects.source"))}
+            </Button>
+          )}
+          {props.secondaryGhLink && (
+            <Button
+              variant="primary"
+              href={props.secondaryGhLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <BsGithub /> &nbsp;
+              {props.secondaryGhLabel || t("projects.source")}
             </Button>
           )}
         {"\n"}
