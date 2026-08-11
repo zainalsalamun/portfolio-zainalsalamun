@@ -101,12 +101,27 @@ const projects = [
     coverTone: "rail",
   },
   {
-    title: "Ringnet Invoice Web",
-    en: "A responsive React invoice generator for an internet service provider with customer input validation, invoice preview, professional PDF generation, QR codes, paid stamps, and WhatsApp-ready billing messages.",
-    id: "Generator invoice responsif berbasis React untuk penyedia layanan internet dengan validasi pelanggan, preview invoice, PDF profesional, QR code, stempel lunas, dan pesan tagihan siap WhatsApp.",
-    tech: "React • jsPDF • QR Code • CSS",
-    sourceLabel: "GitHub",
+    title: "MyRingNet ISP Management",
+    en: "A full-stack ISP operations platform for PT Ring Media Nusantara, covering customers, partners, service packages, invoices, payments, finance, documents, support tickets, POP and Radius infrastructure, usage analytics, maps, notifications, and production deployment workflows.",
+    id: "Platform operasional ISP full-stack untuk PT Ring Media Nusantara yang mencakup pelanggan, mitra, paket layanan, invoice, pembayaran, keuangan, dokumen, support ticket, infrastruktur POP dan Radius, analytics penggunaan, peta, notifikasi, serta deployment production.",
+    tech: "Next.js • React • Express • Prisma • PostgreSQL • Docker",
+    sourceLabel: "PT Ring Media Nusantara",
+    ghLabel: "Frontend",
+    ghLink: "https://github.com/zainalsalamun/my-ringnet-frontend",
+    secondaryGhLabel: "Backend",
+    secondaryGhLink: "https://github.com/zainalsalamun/my-ringnet-backend",
+    coverTone: "ringnet",
+  },
+  {
+    title: "Ringnet Invoice Management",
+    en: "A full-stack ISP billing system with customer and invoice management, payment statuses and proof uploads, finance records, dynamic payment methods, support chat tracking, JWT-protected staff access, PDF and QR generation, WhatsApp-ready billing, and production logging.",
+    id: "Sistem billing ISP full-stack dengan pengelolaan pelanggan dan invoice, status serta bukti pembayaran, pencatatan keuangan, metode pembayaran dinamis, support chat tracking, akses staf berbasis JWT, PDF dan QR, tagihan siap WhatsApp, serta logging production.",
+    tech: "React • MUI • Express • PostgreSQL • JWT • jsPDF",
+    sourceLabel: "PT Ring Media Nusantara",
+    ghLabel: "Frontend",
     ghLink: "https://github.com/zainalsalamun/invoice-web",
+    secondaryGhLabel: "Backend",
+    secondaryGhLink: "https://github.com/zainalsalamun/ringnet-invoice-backend",
     demoLink: "https://invoice-web-ruby.vercel.app",
     coverTone: "paper",
   },
@@ -250,6 +265,9 @@ function Projects() {
                 demoLabel={project.demoLabel}
                 coverTone={project.coverTone}
                 ghLink={project.ghLink}
+                ghLabel={project.ghLabel}
+                secondaryGhLink={project.secondaryGhLink}
+                secondaryGhLabel={project.secondaryGhLabel}
                 demoLink={project.demoLink}
                 iosLink={project.iosLink}
               />
