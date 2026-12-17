@@ -1,0 +1,51 @@
+.device-stage {
+  margin:0; position:relative; display:grid; place-items:center; width:100%; height:100%;
+  font-family:Arial,sans-serif; color:#182432; text-align:left;
+}
+.spin-area {
+  width:100%; height:100%; display:grid; place-items:center; perspective:1100px;
+  touch-action:pan-y pinch-zoom; user-select:none; cursor:grab; container-type:inline-size;
+}
+.spin-area:active {cursor:grabbing}
+.hardware {
+  position:relative; transform-style:preserve-3d; width:40%; aspect-ratio: .5;
+  border-radius:2.4em; font-size:2.6cqw;
+  transform:rotateX(7deg) rotateY(calc(-17deg + var(--yaw,0deg) + var(--sweep,0deg))) rotateZ(-7deg);
+}
+.hardware>i,.device-back,.device-glass {
+  position:absolute; inset:0; border-radius:inherit; background:linear-gradient(125deg,#dadada,#656565 43%,#dadada 72%,#58544e);
+}
+.device-back {
+  display:grid;place-items:center;transform:translateZ(-13px) rotateY(180deg);
+  background:#323539;color:#ffe9c6;font:bold 1.4em monospace; border-radius:1.7em;
+}
+.device-back i {position:absolute;top:7%;left:9%;width:15%;aspect-ratio:1;border-radius:50%;background:black;border:3px solid #555;box-shadow:0 2em black}
+.device-glass {background:#171819;padding:.54em;box-shadow:inset 0 0 0 2px #827d74;backface-visibility:hidden}
+.phone .device-glass img {width:100%;height:100%;border-radius:1.85em;object-fit:cover}
+.laptop {width:74%;font-size:2.2cqw;aspect-ratio:1.64;border-radius:.8em;top:-9%;left:-4%;transform:rotateX(-9deg) rotateY(calc(19deg + var(--yaw,0deg) + var(--sweep,0deg)))}
+.laptop .device-back {border-radius:.6em}
+.laptop .device-glass img {width:100%;height:100%;object-fit:cover;border-radius:.35em}
+.keyboard {position:absolute;top:99%;width:100%;height:74%;transform-origin:top;transform:rotateX(72deg);border-radius:.4em;background:#bfbeb9;box-shadow:0 1.2em #777}
+.keyboard i {position:absolute;inset:8% 6% 32%;background:repeating-linear-gradient(90deg,transparent 0 6%,#aaa 6% 6.6%),repeating-linear-gradient(#282828 0 17%,#aaa 17% 20%)}
+.laptop .device-glass img[src*="myringnet"] {object-fit:contain;background:#f5f6fa}
+.device-stage figcaption {position:absolute;bottom:0;font:600 11px monospace;text-transform:uppercase;color:#675e52;pointer-events:none}
+.device-stage figcaption svg {vertical-align:middle}
+@media(prefers-reduced-motion:no-preference){
+  .spin-area {animation:arrive .48s ease-out}
+  @keyframes arrive {from {translate:0 8%;rotate:y -65deg;opacity:.2}}
+}
+@media(max-width:760px){.device-stage figcaption{font-size:9px}}
+.case-page {background:var(--paper);padding:120px 0 80px;color:var(--ink)}
+.case-page .container>a {color:var(--accent-dark);font-weight:bold}
+.case-layout {display:grid;grid-template-columns:1fr 1fr;gap:4%;margin-top:36px}
+.case-layout aside {position:sticky;top:105px;align-self:start;width:min(100%,72svh);aspect-ratio:1;background:radial-gradient(#ffe1b0,transparent 70%)}
+.case-layout h1 {font:bold clamp(42px,5vw,82px)/1 Arial;letter-spacing:-.065em;margin:18px 0}
+.case-layout section {border-top:1px solid var(--line);padding-top:22px;margin-top:28px}
+.case-layout h2 {font-weight:700;font-size:26px;letter-spacing:-.04em}
+.case-layout p {line-height:1.7;color:#554f47}
+@media(max-width:767px){
+ .case-page {padding-top:96px}
+ .case-layout {display:flex;flex-direction:column;margin-top:12px}
+ .case-layout aside {position:relative;top:auto;order:-1;margin:0 auto 24px;width:min(100%,42svh)}
+}
+

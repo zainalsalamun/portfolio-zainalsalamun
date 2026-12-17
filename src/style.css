@@ -33,7 +33,7 @@ a {
 
 .App {
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip;
   text-align: left;
 }
 

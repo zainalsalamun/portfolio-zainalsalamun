@@ -1,0 +1,100 @@
+.App {
+  --paper:#f8f5ec;
+  --accent:#ff6329;
+  --accent-dark:#bc410d;
+  --navy:#211f1c;
+  --ink:#211f1c;
+}
+.App .navbar .container {max-width:1400px;width:92%;padding:0}
+.App .navbar-nav .nav-link.active::after {background:var(--accent)}
+.App .nav-cta,.App .language-switcher button.active {color:white!important}
+.App .navbar.sticky {background:#f8f5eced!important}
+.story {height:600vh}
+.story-logo {width:75%;position:relative}
+.copy h1.long-title {font-size:min(6.7vw,11svh,103px)}
+.story .machine {grid-template-columns:100%;grid-template-rows:100%;min-height:0}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .copy h1.long-title {font-size:min(14vw,7svh)}
+ .story .rail div button {width:16px}
+ .story .rail {font-size:9px}
+}
+.stage {
+  height:100vh;height:100svh;position:sticky;top:0;
+  display:flex;flex-direction:column;
+  padding:84px 7vw 0;
+  background:radial-gradient(ellipse at 74% 51%,#ffe1b0 0%,transparent 42%),var(--paper);
+  color:var(--ink);
+}
+.scene,.rail {width:100%;max-width:1380px;margin:auto}
+.scene {flex:1;display:flex;align-items:center;position:relative;min-height:0}
+.copy {width:52%;z-index:1;pointer-events:none}
+.tag,.rail,.machine > small {font:600 12px/1.4 "Courier New",monospace;text-transform:uppercase;letter-spacing:.1em}
+.tag,.rail button,.machine > small,.rail a {display:inline-flex;gap:12px;align-items:center}
+.tag i {background:var(--accent);width:10px;height:10px;border-radius:50%}
+.chapter {animation:enter .35s ease-out}
+@keyframes enter {from{opacity:0;transform:translateY(12px)}}
+.copy h1 {font: bold min(9.7vw,15svh,155px)/.88 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.085em;margin:.19em 0 .23em -.048em}
+.copy h1 span {color:var(--accent)}
+.copy p {max-width:440px;width:90%;font-size:clamp(16px,1.25vw,20px);line-height:1.55;color:#554f47;margin:0}
+.actions {display:flex;gap:26px;align-items:center;margin-top:clamp(18px,4vh,38px)}
+.actions a,.rail a {text-decoration:none;color:inherit}
+.actions a {pointer-events:auto;display:flex;gap:10px;align-items:center;font-weight:650;font-size:15px}
+.actions a:first-child {padding:16px 23px;border-radius:40px;background:var(--accent);color:#1b1613}
+.actions a:hover {text-decoration:underline}
+.actions svg,.rail svg {font-size:19px}
+.machine {position:absolute;right:-5%;width:min(59%,76svh);aspect-ratio:1;display:grid;place-items:center}
+.machine:before {content:"";position:absolute;width:79%;height:14%;bottom:9%;background:radial-gradient(ellipse,#6c391c55,transparent 68%);filter:blur(9px);transform:rotate(-5deg)}
+.machine canvas {position:relative;width:100%;height:100%;touch-action:pan-y pinch-zoom;cursor:grab}
+.machine canvas:active {cursor:grabbing}
+.machine > small {position:absolute;bottom:0;color:#675e52;font-size:11px;gap:8px;pointer-events:none}
+.pixel {position:absolute;font:bold 10vw monospace;background:#242322;color:#ffd63c;padding:.65em;border:1vw solid #dfcdb3;border-radius:.3em;transform:rotate(7deg)}
+.rail,.rail div {display:flex;align-items:center}
+.rail {border-top:1px solid #37251533;justify-content:space-between;height:10svh;min-height:52px}
+.rail button {padding:0;background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;height:44px}
+.rail div {gap:5px}
+.rail div button {width:34px}
+.rail div button:after {content:"";width:100%;height:4px;background:#d8d3c9}
+.rail div button[aria-pressed=true]:after,.rail div button:hover:after {background:var(--accent)}
+@media(max-width:1120px){
+ .App .navbar-nav .nav-link {padding:.7rem .45rem!important}
+ .App .navbar .container {width:100%}
+ .actions {gap:14px}
+ .actions a {font-size:13px}
+}
+@media(max-width:760px), (max-aspect-ratio: 4/5){
+ .stage {padding:76px 5vw 0;background:radial-gradient(ellipse at 50% 66%,#ffe1b0,transparent 50%),var(--paper)}
+ .scene {flex-direction:column;justify-content:space-evenly}
+ .copy {width:100%;text-align:center}
+ .copy h1 {font-size:min(16vw,8svh);margin:.14em auto .22em}
+ .copy p {font-size:clamp(13px,1.8svh,17px);width:100%;margin:auto;line-height:1.4}
+ .actions {justify-content:center;margin-top:1.7svh}
+ .actions a:first-child {padding:11px 15px}
+ .machine {position:relative;right:auto;width:min(96vw,46svh);flex:none}
+ .machine > small {font-size:9px}
+ .rail,.tag {font-size:10px}
+ .rail {height:7svh}
+ .rail div button {width:20px}
+}
+@media(max-height:720px) and (max-width:760px){
+ .machine {width:min(82vw,39svh)}
+ .machine > small {display:none}
+ .copy p {font-size:12px}
+}
+@media(max-height:600px){
+ .stage {padding-top:68px}
+ .copy h1 {font-size:min(10vw,7svh)}
+ .actions a {font-size:11px;gap:4px}
+ .actions a:first-child {padding:8px 11px}
+ .machine {width:min(72vw,32svh)}
+}
+@media(max-height:600px) and (min-aspect-ratio: 6/5){
+ .scene {flex-direction:row;justify-content:space-between}
+ .copy {width:56%;text-align:left}
+ .machine {width:40%}
+ .actions {justify-content:start}
+ .copy p {font-size:12px}
+ .copy h1 br {display:none}
+ .copy h1.long-title {font-size:min(6vw,6svh)}
+ .copy h1 br + span {margin:0}
+ .rail {height:42px;min-height:42px}
+}
