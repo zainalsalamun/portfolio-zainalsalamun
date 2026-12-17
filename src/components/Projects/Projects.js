@@ -4,9 +4,7 @@ import ProjectCard from "./ProjectCards";
 import PageIntro from "../PageIntro";
 import pos from "../../Assets/Projects/pos/pos1.jpeg";
 import ezyhr from "../../Assets/Projects/ezyhr/ezyhr1.jpeg";
-import pertamedika from "../../Assets/Projects/pertamedika/pertamedika.jpeg";
 import puskesmasbgr from "../../Assets/Projects/puskesmasbogor/puskesmasbogor2.jpeg";
-import dokter from "../../Assets/Projects/etc/dokterapp.jpeg";
 import catatanapps from "../../Assets/Projects/etc/catatanapps.jpeg";
 import firebasechat from "../../Assets/Projects/etc/firebasechat.jpeg";
 import movieapp from "../../Assets/Projects/etc/movieapp.jpeg";
@@ -122,9 +120,12 @@ export const projects = [
     title: "SehatKu HMS",
     en: "A multi-role Flutter hospital management system for patients, doctors, and administrators, including appointment booking, QR check-in, queues, medical records, prescriptions, analytics, and an OpenAPI-ready backend contract.",
     id: "Sistem manajemen rumah sakit multi-role berbasis Flutter untuk pasien, dokter, dan admin, dengan booking, QR check-in, antrean, rekam medis, resep, analytics, dan kontrak backend berbasis OpenAPI.",
-    tech: "Flutter • Riverpod • GoRouter • OpenAPI",
+    tech: "Flutter • NestJS • Prisma • PostgreSQL",
     sourceLabel: "GitHub",
-    ghLink: "https://github.com/zainalsalamun/sehatku_hms_mobile",
+    ghLink: "https://github.com/zainalsalamun/sehatku_hms",
+    ghLabel: "HMS",
+    secondaryGhLink: "https://github.com/zainalsalamun/sehatku_hms_mobile",
+    secondaryGhLabel: "Mobile",
     coverTone: "coral",
   },
   {
@@ -210,10 +211,18 @@ export const projects = [
     id: "Produk absensi karyawan dengan fitur pengelolaan tenaga kerja, cuti, lembur, dan laporan untuk membuat operasional HR lebih cepat dan akurat.",
   },
   {
-    title: "Pertamedika Apps",
-    imgPath: pertamedika,
-    en: "A patient application for outpatient reservations, doctor schedules, reservation history, and access to medical resume information.",
-    id: "Aplikasi pasien untuk reservasi rawat jalan, jadwal dokter, riwayat reservasi, dan akses informasi resume medis.",
+    title: "Pertamedika IHC · Reservasi",
+    sourceLabel: "Pertamedika IHC",
+    en: "Patients select a hospital, register with their medical record number and date of birth, then find a doctor and book an outpatient visit for themselves or another patient. The app provides a booking QR code, reservation history and medical summaries.",
+    id: "Pasien memilih rumah sakit, mendaftar dengan nomor rekam medis dan tanggal lahir, lalu mencari jadwal dokter dan memesan kunjungan rawat jalan untuk diri sendiri atau pasien lain. Aplikasi juga menyediakan kode QR reservasi, riwayat kunjungan, dan resume medis.",
+    screens: [
+      { en: "Patient dashboard", id: "Beranda pasien", src: "/screens/ihc/home.webp" },
+      { en: "Hospital selection", id: "Pilih rumah sakit", src: "/screens/ihc/hospital.webp" },
+      { en: "Patient registration", id: "Pendaftaran pasien", src: "/screens/ihc/register.webp" },
+      { en: "Doctor schedule search", id: "Pencarian jadwal dokter", src: "/screens/ihc/schedule.webp" },
+      { en: "Add another patient", id: "Tambah pasien lain", src: "/screens/ihc/add.webp" },
+      { en: "Hospital profile", id: "Profil rumah sakit", src: "/screens/ihc/info.webp" },
+    ],
   },
   {
     title: "Puskesmas Bogor Apps",
@@ -222,10 +231,15 @@ export const projects = [
     id: "Aplikasi layanan kesehatan publik untuk membuat reservasi rawat jalan, melihat ketersediaan dokter, serta mengakses informasi reservasi dan medis.",
   },
   {
-    title: "Doctor App",
-    imgPath: dokter,
-    en: "A companion application that helps doctors review scheduled patients and manage their available consultation schedules.",
-    id: "Aplikasi pendamping yang membantu dokter melihat pasien terjadwal dan mengelola ketersediaan jadwal konsultasi.",
+    title: "Pertamedika IHC · Mobile Dokter",
+    sourceLabel: "Pertamedika IHC",
+    en: "Doctors register with their employee code and date of birth. A monthly calendar distinguishes practice days from days with bookings. Doctors can also review patient reservations and medical summaries.",
+    id: "Dokter mendaftar dengan kode pegawai dan tanggal lahir. Kalender bulanan membedakan hari praktik dan hari yang sudah memiliki reservasi. Dokter juga dapat melihat daftar pasien yang memesan kunjungan dan resume medis.",
+    screens: [
+      { en: "Doctor dashboard", id: "Beranda dokter", src: "/screens/ihc/doctor.webp" },
+      { en: "Doctor registration", id: "Pendaftaran dokter", src: "/screens/ihc/signup.webp" },
+      { en: "Practice calendar", id: "Kalender praktik", src: "/screens/ihc/calendar.webp" },
+    ],
   },
   {
     title: "Credit Notes App",
