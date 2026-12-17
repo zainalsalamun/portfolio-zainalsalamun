@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
-import Particle from "../Particle";
+import PageIntro from "../PageIntro";
 import ocbc from "../../Assets/Projects/ocbc/ocbc.jpeg";
 import pos from "../../Assets/Projects/pos/pos1.jpeg";
 import ezyhr from "../../Assets/Projects/ezyhr/ezyhr1.jpeg";
@@ -19,9 +19,12 @@ import ekatalog from "../../Assets/Projects/etc/ekatalogshowroom.jpeg";
 import revampflashcoffe from "../../Assets/Projects/etc/revampflashcoffe.jpeg";
 import ikea from "../../Assets/Projects/etc/ikea.jpeg";
 import { useLanguage } from "../../context/LanguageContext";
+import HospitalGallery from "./HospitalGallery";
+import Showcase from "./Showcase";
 
-const projects = [
+export const projects = [
   {
+    slug: "msp",
     title: "Masjid Sejuta Pemuda · Phase 3",
     en: "A production Flutter application modernization featuring MSPay/Xendit payment orchestration for donations, Event and Kajian registration, wallet top-ups, and Coffee Bar/POS; QRIS, Virtual Account and manual transfer flows; transaction history and payment recovery; Exam and Certification modules; family subscriptions; and a complete light/dark glassmorphism redesign.",
     id: "Modernisasi aplikasi Flutter production dengan orkestrasi pembayaran MSPay/Xendit untuk donasi, registrasi Event dan Kajian, top-up wallet, serta Coffee Bar/POS; flow QRIS, Virtual Account, dan transfer manual; riwayat serta recovery pembayaran; Modul Ujian dan Sertifikasi; family subscription; dan redesign glassmorphism light/dark secara menyeluruh.",
@@ -34,6 +37,7 @@ const projects = [
     coverTone: "mint",
   },
   {
+    slug: "yokke",
     title: "IMS Mobile Application",
     en: "A production Flutter application for field operations at Yokke, covering EDC monitoring, preventive and corrective maintenance work orders, GPS-stamped photo uploads, stock opname, validation flows, and offline data synchronization.",
     id: "Aplikasi Flutter untuk operasional lapangan di Yokke yang mencakup monitoring EDC, work order preventive dan corrective maintenance, unggah foto dengan GPS, stock opname, alur validasi, serta sinkronisasi data offline.",
@@ -101,6 +105,7 @@ const projects = [
     coverTone: "rail",
   },
   {
+    slug: "myringnet",
     title: "MyRingNet ISP Management",
     en: "A full-stack ISP operations platform for PT Ring Media Nusantara, covering customers, partners, service packages, invoices, payments, finance, documents, support tickets, POP and Radius infrastructure, usage analytics, maps, notifications, and production deployment workflows.",
     id: "Platform operasional ISP full-stack untuk PT Ring Media Nusantara yang mencakup pelanggan, mitra, paket layanan, invoice, pembayaran, keuangan, dokumen, support ticket, infrastruktur POP dan Radius, analytics penggunaan, peta, notifikasi, serta deployment production.",
@@ -242,22 +247,21 @@ const projects = [
 ];
 
 function Projects() {
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
 
   return (
     <Container fluid className="project-section">
-      <Particle />
+      <PageIntro page="projects" />
       <Container>
-        <h1 className="project-heading">
-          {t("projects.title")}{" "}
-          <strong className="purple">{t("projects.emphasis")}</strong>
-        </h1>
-        <p>{t("projects.subtitle")}</p>
+        <HospitalGallery />
+        <Showcase />
+        <h2 className="project-heading" id="apps">Mobile & Web</h2>
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
           {projects.map((project) => (
             <Col md={4} className="project-card" key={project.title}>
               <ProjectCard
-                imgPath={project.imgPath}
+                slug={project.slug}
+                imgPath={project.slug ? `/screens/${project.slug}.webp` : project.imgPath}
                 title={project.title}
                 description={project[language]}
                 tech={project.tech}

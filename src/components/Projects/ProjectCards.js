@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
@@ -7,7 +8,7 @@ import { FaApple } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 
 function ProjectCards(props) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const projectInitials = props.title
     .split(" ")
     .slice(0, 2)
@@ -35,6 +36,9 @@ function ProjectCards(props) {
           {props.description}
         </Card.Text>
         <div className="project-links">
+          {props.slug && <Link className="btn btn-primary" to={"/project/"+props.slug}>
+            {language === "id" ? "Studi kasus" : "Case study"} ↗
+          </Link>}
           {props.ghLink && (
             <Button variant="primary" href={props.ghLink} target="_blank" rel="noreferrer">
               <BsGithub /> &nbsp;
