@@ -10,7 +10,6 @@ const featuredProjects = [
     id: "Aplikasi keuangan offline-first dengan pemindai struk AI, smart budget, multi-wallet, laporan, dan sinkronisasi Google Drive.",
     tech: ["Flutter", "GetX", "Hive", "Gemini", "ML Kit"],
     href: "https://github.com/zainalsalamun/moni_mate_flutter",
-    accent: "green",
   },
   {
     title: "CV Craft AI",
@@ -18,7 +17,6 @@ const featuredProjects = [
     id: "CV builder berbasis AI dengan job matching, penulisan berbantuan AI, template kustom, preview real-time, dan ekspor PDF.",
     tech: ["React", "TypeScript", "Supabase", "Gemini"],
     href: "https://github.com/zainalsalamun/cv-craft-ai",
-    accent: "blue",
   },
   {
     title: "SehatKu HMS",
@@ -26,7 +24,6 @@ const featuredProjects = [
     id: "Sistem rumah sakit multi-role untuk appointment, QR check-in, antrean, rekam medis, resep, dan analytics.",
     tech: ["Flutter", "Riverpod", "GoRouter", "OpenAPI"],
     href: "https://github.com/zainalsalamun/sehatku_hms_mobile",
-    accent: "coral",
   },
 ];
 
@@ -40,19 +37,6 @@ function CurrentFocus() {
         <h2 id="current-focus-title">{t("about.currentFocusTitle")}</h2>
         <p>{t("about.currentFocusBody")}</p>
       </div>
-
-      <div className="current-focus-tags" aria-label={t("about.currentFocusLabel")}>
-        {[
-          "Flutter",
-          "Android",
-          "Clean Architecture",
-          "BLoC / Cubit",
-          "Offline-first",
-          "AI Integration",
-        ].map((item) => (
-          <span key={item}>{item}</span>
-        ))}
-      </div>
     </section>
   );
 }
@@ -62,30 +46,17 @@ function FeaturedGithubProjects() {
 
   return (
     <section className="featured-github" aria-labelledby="featured-github-title">
-      <div className="featured-github-heading">
-        <div>
-          <span className="section-eyebrow">{t("about.githubSelected")}</span>
-          <h2 id="featured-github-title">{t("about.featuredRepos")}</h2>
-        </div>
-        <p>{t("about.featuredReposBody")}</p>
-      </div>
-
+      <h2 id="featured-github-title">{t("about.featuredRepos")}</h2>
       <div className="featured-repo-grid">
         {featuredProjects.map((project) => (
           <article
-            className={`featured-repo-card featured-repo-${project.accent}`}
+            className="featured-repo-card"
             key={project.title}
           >
-            <div className="featured-repo-topline">
-              <FaGithub aria-hidden="true" />
-              <span>{t("about.openSource")}</span>
-            </div>
-            <h3>{project.title}</h3>
+            <h3><FaGithub aria-hidden="true" /> {project.title}</h3>
             <p>{project[language]}</p>
             <div className="featured-repo-tech">
-              {project.tech.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
+              {project.tech.join(" · ")}
             </div>
             <a href={project.href} target="_blank" rel="noopener noreferrer">
               {t("about.viewRepository")}

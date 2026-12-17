@@ -1,4 +1,5 @@
 import React from "react";
+import { FiArrowUpRight } from "react-icons/fi";
 import GitHubCalendar from "react-github-calendar";
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -15,9 +16,9 @@ function Github() {
 
   return (
     <section className="github-activity">
-      <h1 className="project-heading">
+      <h2 className="project-heading">
         {t("about.code")}
-      </h1>
+      </h2>
 
       <div className="github-calendar-card">
         <div className="github-calendar-meta">
@@ -46,7 +47,7 @@ function Github() {
           </div>
 
           <span className="github-profile-link">
-            {t("about.github")} <i className="fa fa-arrow-right" />
+            {t("about.github")} <FiArrowUpRight aria-hidden="true" />
           </span>
         </a>
       </div>

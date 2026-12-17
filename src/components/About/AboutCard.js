@@ -1,57 +1,25 @@
 import React from "react";
-import Card from "react-bootstrap/Card";
-import { ImPointRight } from "react-icons/im";
+import { FiActivity, FiBookOpen, FiCompass } from "react-icons/fi";
 import { useLanguage } from "../../context/LanguageContext";
 
-function AboutCard() {
-  const { t } = useLanguage();
-
+export default function AboutCard() {
+  const { t, language } = useLanguage();
   return (
-    <Card className="quote-card-view">
-      <Card.Body>
-        <blockquote className="blockquote mb-0">
-          <p style={{ textAlign: "justify" }}>
-            {t("about.greeting")}{" "}
-            <span className="purple">Zainal Salamun</span>,{" "}
-            {t("about.identity")}{" "}
-            <span className="purple">Jakarta, Indonesia.</span>
-            <br />
-            {t("about.currentPrefix")}{" "}
-            <span className="purple">
-              {t("about.currentRole")}
-            </span>
-            , {t("about.currentSuffix")}
-            <br />
-            {t("about.education")}
-            <br />
-            <br />
-            {t("about.experience")}
-            <br />
-            <br />
-            {t("about.architecture")}
-            <br />
-            <br />
-            {t("about.activities")}
-          </p>
-          <ul>
-            <li className="about-activity">
-              <ImPointRight /> {t("about.sports")}
-            </li>
-            <li className="about-activity">
-              <ImPointRight /> {t("about.reading")}
-            </li>
-            <li className="about-activity">
-              <ImPointRight /> {t("about.travel")}
-            </li>
-          </ul>
-
-          <p style={{ color: "#fff" }}>
-            "Stay hungry stay foolish"{" "}
-          </p>
-          <footer className="blockquote-footer">Steve Jobs</footer>
-        </blockquote>
-      </Card.Body>
-    </Card>
+    <section className="profile-notes">
+      <div>
+        <h2>{language === "id" ? "Sejak 2016" : "Since 2016"}</h2>
+        <p>{t("about.experience")}</p>
+        <p>{t("about.architecture")}</p>
+      </div>
+      <aside>
+        <p>{t("about.education")}</p>
+        <strong>{t("about.activities")}</strong>
+        <ul>
+          <li><FiActivity /> {t("about.sports")}</li>
+          <li><FiBookOpen /> {t("about.reading")}</li>
+          <li><FiCompass /> {t("about.travel")}</li>
+        </ul>
+      </aside>
+    </section>
   );
 }
-export default AboutCard;
