@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
+import { FiArrowRight } from "react-icons/fi";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
 import { FaApple } from "react-icons/fa";
@@ -66,11 +67,6 @@ function ScreenshotGallery({ screens, title, imgPath }) {
 
 function ProjectCards(props) {
   const { t, language } = useLanguage();
-  const projectInitials = props.title
-    .split(" ")
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join("");
 
   return (
     <Card className="project-card-view">
@@ -78,25 +74,19 @@ function ProjectCards(props) {
         <ScreenshotGallery screens={props.screens} title={props.title} imgPath={props.imgPath} />
       ) : props.imgPath ? (
         <Card.Img variant="top" src={props.imgPath} alt={`${props.title} preview`} />
-      ) : (
-        <div className={`project-cover project-cover-${props.coverTone || "navy"}`}>
-          <span>{props.sourceLabel || t("projects.eyebrow")}</span>
-          <strong>{projectInitials}</strong>
-          <small>{props.tech}</small>
-        </div>
-      )}
+      ) : null}
       <Card.Body>
         <span className="project-eyebrow">
           {props.sourceLabel || t("projects.eyebrow")}
         </span>
         <Card.Title>{props.title}</Card.Title>
         {props.tech && <div className="project-tech">{props.tech}</div>}
-        <Card.Text style={{ textAlign: "justify" }}>
+        <Card.Text>
           {props.description}
         </Card.Text>
         <div className="project-links">
           {props.slug && <Link className="btn btn-primary" to={"/project/"+props.slug}>
-            {language === "id" ? "Studi kasus" : "Case study"} ↗
+            {language === "id" ? "Studi kasus" : "Case study"} <FiArrowRight aria-hidden="true"/>
           </Link>}
           {props.ghLink && (
             <Button variant="primary" href={props.ghLink} target="_blank" rel="noreferrer">
@@ -115,35 +105,28 @@ function ProjectCards(props) {
               {props.secondaryGhLabel || t("projects.source")}
             </Button>
           )}
-        {"\n"}
-        {"\n"}
-
-        {/* If the component contains Demo link and if it's not a Blog then, it will render the below component  */}
-
-        {!props.isBlog && props.demoLink && (
-          <Button
-            variant="primary"
-            href={props.demoLink}
-            target="_blank"
-            rel="noreferrer"
-            style={{ marginLeft: "10px" }}
-          >
-            <CgWebsite /> &nbsp;
-            {props.demoLabel || t("projects.demo")}
-          </Button>
-        )}
-        {!props.isBlog && props.iosLink && (
-          <Button
-            variant="primary"
-            href={props.iosLink}
-            target="_blank"
-            rel="noreferrer"
-            style={{ marginLeft: "10px" }}
-          >
-            <FaApple /> &nbsp;
-            iOS
-          </Button>
-        )}
+          {!props.isBlog && props.demoLink && (
+            <Button
+              variant="primary"
+              href={props.demoLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <CgWebsite /> &nbsp;
+              {props.demoLabel || t("projects.demo")}
+            </Button>
+          )}
+          {!props.isBlog && props.iosLink && (
+            <Button
+              variant="primary"
+              href={props.iosLink}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <FaApple /> &nbsp;
+              iOS
+            </Button>
+          )}
         </div>
       </Card.Body>
     </Card>

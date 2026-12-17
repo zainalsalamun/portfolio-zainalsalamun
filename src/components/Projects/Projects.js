@@ -1,5 +1,6 @@
-import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import React, { useState } from "react";
+import { FiSearch, FiX } from "react-icons/fi";
+import { Container } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import PageIntro from "../PageIntro";
 import pos from "../../Assets/Projects/pos/pos1.jpeg";
@@ -23,15 +24,14 @@ export const projects = [
   {
     slug: "msp",
     title: "Masjid Sejuta Pemuda · Phase 3",
-    en: "A production Flutter application modernization featuring MSPay/Xendit payment orchestration for donations, Event and Kajian registration, wallet top-ups, and Coffee Bar/POS; QRIS, Virtual Account and manual transfer flows; transaction history and payment recovery; Exam and Certification modules; family subscriptions; and a complete light/dark glassmorphism redesign.",
-    id: "Modernisasi aplikasi Flutter production dengan orkestrasi pembayaran MSPay/Xendit untuk donasi, registrasi Event dan Kajian, top-up wallet, serta Coffee Bar/POS; flow QRIS, Virtual Account, dan transfer manual; riwayat serta recovery pembayaran; Modul Ujian dan Sertifikasi; family subscription; dan redesign glassmorphism light/dark secara menyeluruh.",
+    en: "I integrated MSPay and Xendit for donations, events and wallet top-ups. Users can check interrupted payments, manage family plans and download exam certificates.",
+    id: "Saya mengintegrasikan MSPay dan Xendit untuk donasi, acara, dan isi saldo. Pengguna bisa mengecek pembayaran yang terputus, mengelola paket keluarga, dan mengunduh sertifikat ujian.",
     tech: "Flutter • BLoC/Cubit • MSPay/Xendit • ObjectBox • Freezed",
-    sourceLabel: "Production Mobile App",
+    sourceLabel: "HAWNAN Tech",
     demoLabel: "Android",
     demoLink: "https://play.google.com/store/apps/details?id=com.hawnan.msp",
     iosLink:
       "https://apps.apple.com/id/app/masjid-sejuta-pemuda/id6777368076?l=id",
-    coverTone: "mint",
   },
   {
     slug: "yokke",
@@ -39,10 +39,9 @@ export const projects = [
     en: "A production Flutter application for field operations at Yokke, covering EDC monitoring, preventive and corrective maintenance work orders, GPS-stamped photo uploads, stock opname, validation flows, and offline data synchronization.",
     id: "Aplikasi Flutter untuk operasional lapangan di Yokke yang mencakup monitoring EDC, work order preventive dan corrective maintenance, unggah foto dengan GPS, stock opname, alur validasi, serta sinkronisasi data offline.",
     tech: "Flutter • Clean Architecture • Offline-first • GPS",
-    sourceLabel: "LinkedIn",
+    sourceLabel: "Yokke",
     demoLabel: "LinkedIn",
     demoLink: "https://www.linkedin.com/in/zainal-salamun-660a9598/",
-    coverTone: "lime",
   },
   {
     title: "Yokke Biz Lite (YBL)",
@@ -84,7 +83,6 @@ export const projects = [
     title: "Yokke Loyalty",
     sourceLabel: "Yokke",
     tech: "Customer loyalty",
-    coverTone: "ocean",
     en: "I helped develop Yokke Loyalty, a program designed to encourage repeat business by rewarding returning customers.",
     id: "Saya ikut mengembangkan Yokke Loyalty, program yang dirancang untuk mendorong pelanggan kembali bertransaksi melalui pemberian hadiah.",
   },
@@ -119,7 +117,6 @@ export const projects = [
     sourceLabel: "GitHub",
     ghLink: "https://github.com/zainalsalamun/cv-craft-ai",
     demoLink: "https://cv-craft-ai-ten.vercel.app",
-    coverTone: "violet",
   },
   {
     title: "SehatKu HMS",
@@ -131,7 +128,6 @@ export const projects = [
     ghLabel: "HMS",
     secondaryGhLink: "https://github.com/zainalsalamun/sehatku_hms_mobile",
     secondaryGhLabel: "Mobile",
-    coverTone: "coral",
   },
   {
     title: "Mobile Sekolah",
@@ -140,7 +136,6 @@ export const projects = [
     tech: "Flutter • GetX • Modular Architecture",
     sourceLabel: "GitHub",
     ghLink: "https://github.com/zainalsalamun/mobile_sekolah_apps",
-    coverTone: "sky",
   },
   {
     title: "Taman Kata Ajaib",
@@ -148,7 +143,6 @@ export const projects = [
     id: "Permainan untuk anak usia 3–8 tahun dengan latihan membaca, menulis huruf, dan berhitung.",
     tech: "Flutter • Dart",
     sourceLabel: "GitHub",
-    coverTone: "amber",
     ghLink: "https://github.com/zainalsalamun/taman_kata_ajaib_flutter"
   },
   {
@@ -157,7 +151,6 @@ export const projects = [
     id: "Karyawan mencatat kehadiran lewat ponsel. Admin mengelola data absensi lewat dasbor web yang terhubung ke API Laravel.",
     tech: "Flutter • Laravel",
     sourceLabel: "GitHub",
-    coverTone: "mint",
     ghLink: "https://github.com/zainalsalamun/naltech-attendance"
   },
   {
@@ -166,7 +159,6 @@ export const projects = [
     id: "Proyek pembelajaran perbankan dengan aplikasi nasabah dan kasir. Merchant dapat membuat kode QRIS sesuai nominal dan menerima notifikasi suara saat pembayaran masuk.",
     tech: "Flutter • BLoC • QRIS",
     sourceLabel: "GitHub",
-    coverTone: "ocean",
     ghLink: "https://github.com/zainalsalamun/bank_j-nal_app",
     ghLabel: "Mobile",
     secondaryGhLink: "https://github.com/zainalsalamun/bank_jnal_merchant_app",
@@ -178,7 +170,6 @@ export const projects = [
     id: "Dasbor untuk memantau transaksi dan mengelola nasabah serta merchant, dilengkapi API untuk kantong tabungan, kartu, dan pembayaran QRIS.",
     tech: "Next.js • Express • Prisma • PostgreSQL",
     sourceLabel: "GitHub",
-    coverTone: "violet",
     ghLink: "https://github.com/zainalsalamun/bank_jnal_admin_web",
     ghLabel: "Admin Web",
     secondaryGhLink: "https://github.com/zainalsalamun/bank_jnal_backend",
@@ -225,7 +216,6 @@ export const projects = [
     id: "Proyek awal aplikasi kebugaran dengan rencana pencatatan makanan, olahraga, berat badan, dan konsumsi air.",
     tech: "Flutter • Dart",
     sourceLabel: "GitHub",
-    coverTone: "lime",
     ghLink: "https://github.com/zainalsalamun/fitaru-mobile"
   },
   {
@@ -234,7 +224,6 @@ export const projects = [
     id: "Plugin Flutter tidak resmi untuk menghubungkan aplikasi ke terminal pembayaran Tianyu dan menangani proses pembacaan kartu.",
     tech: "Flutter • Dart • mPOS",
     sourceLabel: "GitHub",
-    coverTone: "sky",
     ghLink: "https://github.com/zainalsalamun/flutter_tianyu_plugin"
   },
   {
@@ -243,7 +232,6 @@ export const projects = [
     id: "Platform belajar interaktif dengan jalur belajar terstruktur, lab widget, dan poin pengalaman untuk melacak kemajuan.",
     tech: "Flutter • Dart",
     sourceLabel: "GitHub",
-    coverTone: "coral",
     ghLink: "https://github.com/zainalsalamun/flutter_learning_hub"
   },
   {
@@ -252,7 +240,6 @@ export const projects = [
     id: "Latihan bertahap dari tata letak dasar dan pengelolaan state hingga pemisahan logika aplikasi dari tampilan dengan MVC.",
     tech: "Flutter • State Management • MVC",
     sourceLabel: "GitHub",
-    coverTone: "mint",
     ghLink: "https://github.com/zainalsalamun/belajar_flutter"
   },
   {
@@ -261,7 +248,6 @@ export const projects = [
     id: "Proyek baris perintah untuk berlatih dasar pemrograman Dart tanpa antarmuka Flutter.",
     tech: "Dart • CLI",
     sourceLabel: "GitHub",
-    coverTone: "amber",
     ghLink: "https://github.com/zainalsalamun/-belajar-dart-dasar"
   },
   {
@@ -373,7 +359,6 @@ export const projects = [
     ghLink: "https://github.com/zainalsalamun/my-ringnet-frontend",
     secondaryGhLabel: "Backend",
     secondaryGhLink: "https://github.com/zainalsalamun/my-ringnet-backend",
-    coverTone: "ringnet",
   },
   {
     title: "Ringnet Invoice Management",
@@ -386,7 +371,6 @@ export const projects = [
     secondaryGhLabel: "Backend",
     secondaryGhLink: "https://github.com/zainalsalamun/ringnet-invoice-backend",
     demoLink: "https://invoice-web-ruby.vercel.app",
-    coverTone: "paper",
   },
   {
     title: "Flutter Product CRUD",
@@ -395,7 +379,6 @@ export const projects = [
     tech: "Flutter • Provider • Dio • MVC • Laravel",
     sourceLabel: "GitHub",
     ghLink: "https://github.com/zainalsalamun/flutter_dio_provider",
-    coverTone: "mint",
   },
   {
     title: "OCBC Nyala Bisnis",
@@ -561,6 +544,15 @@ export const projects = [
 
 function Projects() {
   const { language } = useLanguage();
+  const id = language === "id";
+  const [query, setQuery] = useState("");
+  const matches = projects.filter(item =>
+    [item.title, item.sourceLabel, item.tech, item[language]].join(" ").toLowerCase()
+      .includes(query.trim().toLowerCase())
+  );
+  const illustrated = item => Boolean(item.imgPath || item.slug || item.screens);
+  const groups = [matches.filter(illustrated), matches.filter(item => !illustrated(item))];
+  const searchLabel = id ? "Cari proyek atau teknologi" : "Search projects or technologies";
 
   return (
     <Container fluid className="project-section">
@@ -568,30 +560,32 @@ function Projects() {
       <Container>
         <HospitalGallery />
         <Showcase />
-        <h2 className="project-heading" id="apps">Mobile & Web</h2>
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
-          {projects.map((project) => (
-            <Col md={4} className="project-card" key={project.title}>
-              <ProjectCard
-                screens={project.screens}
-                slug={project.slug}
-                imgPath={project.slug ? `/screens/${project.slug}.webp` : project.imgPath}
-                title={project.title}
-                description={project[language]}
-                tech={project.tech}
-                sourceLabel={project.sourceLabel}
-                demoLabel={project.demoLabel}
-                coverTone={project.coverTone}
-                ghLink={project.ghLink}
-                ghLabel={project.ghLabel}
-                secondaryGhLink={project.secondaryGhLink}
-                secondaryGhLabel={project.secondaryGhLabel}
-                demoLink={project.demoLink}
-                iosLink={project.iosLink}
-              />
-            </Col>
-          ))}
-        </Row>
+        <div className="work-header" id="apps">
+          <h2 className="project-heading">Mobile &amp; Web <sup aria-live="polite">{matches.length}</sup></h2>
+          <label className="work-search">
+            <FiSearch aria-hidden="true"/>
+            <input value={query} placeholder={searchLabel} aria-label={searchLabel}
+              onChange={event => setQuery(event.target.value)} />
+          </label>
+        </div>
+        {query && <button type="button" className="clear-search" onClick={() => setQuery("")}>
+          <FiX aria-hidden="true"/> {id ? "Hapus pencarian" : "Clear search"}
+        </button>}
+        {!matches.length && <p role="status">{id ? "Proyek tidak ditemukan." : "No projects found."}</p>}
+        {groups.map((items, index) => items.length > 0 && (
+          <div key={index} className={index ? "work-index" : "work-gallery"}>
+            {index === 1 && groups[0].length > 0 && <h3>{id ? "Proyek lainnya" : "More projects"}</h3>}
+            {items.map(project => (
+              <article className="project-card" key={project.title}>
+                <ProjectCard
+                  {...project}
+                  imgPath={project.slug ? `/screens/${project.slug}.webp` : project.imgPath}
+                  description={project[language]}
+                />
+              </article>
+            ))}
+          </div>
+        ))}
       </Container>
     </Container>
   );

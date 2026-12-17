@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
+import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
 import Device from "../Home/Device";
 import { projects } from "./Projects";
 
@@ -65,17 +66,17 @@ export default function CaseStudy() {
     [project.ghLink,project.ghLabel],[project.secondaryGhLink,project.secondaryGhLabel]];
   return <main className="case-page">
     <div className="container">
-      <Link to="/project#apps">← {id ? "Semua proyek" : "All projects"}</Link>
+      <Link to="/project#apps"><FiArrowLeft aria-hidden="true"/> {id ? "Semua proyek" : "All projects"}</Link>
       <div className="case-layout">
         <article>
           <div className="tag"><i/>{study.role}</div>
           <h1>{project.title}</h1>
           <p>{project.tech}</p>
           {study[language].map((text,i) => <section key={titles[i]}>
-            <h2>{titles[i]}</h2><p>{text}</p>
+            <h2><small aria-hidden="true">0{i+1}</small>{titles[i]}</h2><p>{text}</p>
           </section>)}
           <div className="actions">{links.map(([url,label]) => url &&
-            <a key={url} href={url} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+            <a key={url} href={url} target="_blank" rel="noreferrer">{label} <FiArrowUpRight aria-hidden="true"/></a>)}</div>
         </article>
         <aside><Device key={slug} project={slug}/></aside>
       </div>
