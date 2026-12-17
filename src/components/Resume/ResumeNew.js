@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
-import Particle from "../Particle";
+import PageIntro from "../PageIntro";
 import pdf from "../../Assets/zainal_salamun_cv.pdf";
 import { AiOutlineDownload } from "react-icons/ai";
 import { Document, Page, pdfjs } from "react-pdf";
@@ -17,21 +17,20 @@ function ResumeNew() {
   const [pageNumber, setPageNumber] = useState(1);
 
   useEffect(() => {
-    setWidth(window.innerWidth);
-    pdfjs.getDocument(pdf).promise.then((pdfDoc_) => {
-      setNumPages(pdfDoc_.numPages);
-    });
+    const resize = () => setWidth(window.innerWidth);
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
   }, []);
 
   return (
     <div>
       <Container fluid className="resume-section">
-        <Particle />
+        <PageIntro page="resume" />
         <Row style={{ justifyContent: "center", position: "relative" }}>
           <Button
             variant="primary"
             href={pdf}
-            target="_blank"
+            download="Zainal_Salamun_CV.pdf"
             style={{ maxWidth: "250px" }}
           >
             <AiOutlineDownload />
@@ -40,8 +39,8 @@ function ResumeNew() {
         </Row>
 
         <Row className="resume">
-          <Document file={pdf} className="d-flex justify-content-center">
-            <Page pageNumber={pageNumber} scale={width > 786 ? 1.7 : 0.6} />
+          <Document file={pdf} onLoadSuccess={({ numPages }) => setNumPages(numPages)} className="d-flex justify-content-center">
+            <Page pageNumber={pageNumber} width={Math.min(width - 40, 900)} />
           </Document>
         </Row>
 
@@ -69,7 +68,7 @@ function ResumeNew() {
               <Button
                 variant="primary"
                 href={pdf}
-                target="_blank"
+                download="Zainal_Salamun_CV.pdf"
                 style={{ maxWidth: "250px" }}
               >
                 <AiOutlineDownload />
