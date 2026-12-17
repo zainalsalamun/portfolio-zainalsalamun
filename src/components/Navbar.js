@@ -30,16 +30,12 @@ function NavBar() {
     <Navbar
       expanded={expand}
       fixed="top"
-      expand="md"
+      expand="lg"
       className={navColour ? "sticky" : "navbar"}
     >
       <Container>
-        <Navbar.Brand as={Link} to="/" className="d-flex brand-lockup">
-          <span className="brand-mark">ZS</span>
-          <span className="brand-copy">
-            <strong>Zainal Salamun</strong>
-            <small>{t("brand.role")}</small>
-          </span>
+        <Navbar.Brand as={Link} to="/" className="brand-lockup">
+          <img src={`${process.env.PUBLIC_URL}/zs-navbar.png`} alt="Zainal Salamun" width="126" height="58" />
         </Navbar.Brand>
         <Navbar.Toggle
           aria-controls="responsive-navbar-nav"
@@ -52,7 +48,7 @@ function NavBar() {
           <span></span>
         </Navbar.Toggle>
         <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto align-items-md-center">
+          <Nav className="ms-auto align-items-lg-center">
             <Nav.Item>
               <Nav.Link as={Link} to="/" active={location.pathname === "/"} onClick={() => updateExpanded(false)}>
                 <AiOutlineHome style={{ marginBottom: "2px" }} /> {t("nav.home")}
@@ -74,7 +70,7 @@ function NavBar() {
               <Nav.Link
                 as={Link}
                 to="/project"
-                active={location.pathname === "/project"}
+                active={location.pathname.startsWith("/project")}
                 onClick={() => updateExpanded(false)}
               >
                 <AiOutlineFundProjectionScreen
