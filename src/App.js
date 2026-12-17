@@ -16,6 +16,7 @@ import {
   Navigate
 } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import PageMetadata from "./components/PageMetadata";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -35,6 +36,7 @@ function App() {
   return (
     <LanguageProvider>
       <Router>
+        <PageMetadata />
         <Preloader load={load} />
         <div className="App" id={load ? "no-scroll" : "scroll"}>
           <Navbar />
