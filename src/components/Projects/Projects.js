@@ -2,7 +2,6 @@ import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import PageIntro from "../PageIntro";
-import ocbc from "../../Assets/Projects/ocbc/ocbc.jpeg";
 import pos from "../../Assets/Projects/pos/pos1.jpeg";
 import ezyhr from "../../Assets/Projects/ezyhr/ezyhr1.jpeg";
 import pertamedika from "../../Assets/Projects/pertamedika/pertamedika.jpeg";
@@ -46,6 +45,59 @@ export const projects = [
     demoLabel: "LinkedIn",
     demoLink: "https://www.linkedin.com/in/zainal-salamun-660a9598/",
     coverTone: "lime",
+  },
+  {
+    title: "Yokke Biz Lite (YBL)",
+    imgPath: pos,
+    sourceLabel: "Binar Academy · Point of Sale",
+    tech: "Flutter • GetX • Dio • QRIS",
+    en: "I integrated OTP verification, bank transfers and QRIS payments into a mobile point-of-sale app. Merchants can manage a catalogue and sell digital products such as airtime and data packages.",
+    id: "Saya mengintegrasikan verifikasi OTP, transfer bank, dan pembayaran QRIS ke aplikasi kasir mobile. Pedagang dapat mengelola katalog dan menjual produk digital seperti pulsa dan paket data.",
+    screens: [
+      { en: "Store overview", id: "Beranda toko", left: 3.8 },
+      { en: "Product catalogue", id: "Katalog produk", left: 34 },
+      { en: "Digital products", id: "Produk digital", left: 65.7 },
+    ],
+  },
+  {
+    title: "Yokke Biz Lite Kiosk",
+    sourceLabel: "YBL · Self-service Kiosk",
+    tech: "Flutter • QRIS • Card payments",
+    en: "A self-service ordering kiosk for dine-in and takeaway. Customers browse the menu, adjust quantities and review their order before choosing cash, QRIS or a debit or credit card.",
+    id: "Kios pemesanan mandiri untuk makan di tempat atau bawa pulang. Pelanggan bisa memilih menu, mengatur jumlah, dan memeriksa pesanan sebelum memilih pembayaran tunai, QRIS, atau kartu debit maupun kredit.",
+    screens: [
+      { en: "Dine-in or takeaway", id: "Pilihan layanan", src: "/screens/kiosk/service.webp" },
+      { en: "Menu selection", id: "Pilihan menu", src: "/screens/kiosk/menu.webp" },
+      { en: "Order review", id: "Ringkasan pesanan", src: "/screens/kiosk/order.webp" },
+      { en: "Payment methods", id: "Metode pembayaran", src: "/screens/kiosk/payment.webp" },
+    ],
+  },
+  {
+    title: "Open Loyalty",
+    sourceLabel: "Yokke",
+    tech: "Web • Rewards",
+    screens: [
+      { en: "My rewards · Points balance and redemption", id: "Hadiah saya · Saldo dan penukaran poin", src: "/screens/open-loyalty.webp" },
+    ],
+    en: "I contributed to Open Loyalty at Yokke. Members can check their points balance, review past transactions and see which rewards they can redeem.",
+    id: "Saya ikut mengembangkan Open Loyalty di Yokke. Anggota dapat melihat saldo poin, menelusuri riwayat transaksi, dan memilih hadiah yang bisa ditukar dengan poin mereka.",
+  },
+  {
+    title: "Yokke Loyalty",
+    sourceLabel: "Yokke",
+    tech: "Customer loyalty",
+    coverTone: "ocean",
+    en: "I helped develop Yokke Loyalty, a program designed to encourage repeat business by rewarding returning customers.",
+    id: "Saya ikut mengembangkan Yokke Loyalty, program yang dirancang untuk mendorong pelanggan kembali bertransaksi melalui pemberian hadiah.",
+  },
+  {
+    title: "Naltech Studio",
+    sourceLabel: "Naltech",
+    tech: "Next.js • 3D Scrollytelling",
+    imgPath: "/screens/naltech-studio.webp",
+    en: "A web design and development studio for small businesses and brands. Visitors can try live demos, from coffee shop landing pages to interactive 3D product showcases.",
+    id: "Studio desain dan pengembangan web untuk UMKM dan merek. Pengunjung bisa mencoba demo langsung, mulai dari halaman promosi kedai kopi hingga katalog produk 3D interaktif.",
+    demoLink: "https://studio.naltech.web.id/",
   },
   {
     title: "MoniMate AI Finance",
@@ -141,15 +193,15 @@ export const projects = [
   },
   {
     title: "OCBC Nyala Bisnis",
-    imgPath: ocbc,
+    tech: "Flutter • QRIS • Mobile & Tablet",
+    sourceLabel: "OCBC × Yokke",
+    screens: [
+      { en: "Merchant onboarding", id: "Pengenalan aplikasi merchant", src: "/screens/ocbc/welcome.webp" },
+      { en: "QRIS history before the first payment", id: "Riwayat QRIS sebelum pembayaran pertama", src: "/screens/ocbc/history.webp" },
+      { en: "Merchant support", id: "Bantuan merchant", src: "/screens/ocbc/help.webp" },
+    ],
     en: "A Flutter merchant application developed for OCBC NISP and Yokke. The product helps micro and small businesses accept static QRIS payments and manage daily merchant operations.",
     id: "Aplikasi merchant berbasis Flutter untuk OCBC NISP dan Yokke. Produk ini membantu usaha mikro dan kecil menerima pembayaran QRIS statis serta mengelola operasional harian.",
-  },
-  {
-    title: "Point of Sale",
-    imgPath: pos,
-    en: "A mobile point-of-sale application for managing products, inventory, customers, transactions, and business reports through one streamlined workflow.",
-    id: "Aplikasi point of sale untuk mengelola produk, stok, pelanggan, transaksi, dan laporan bisnis dalam satu alur kerja yang ringkas.",
   },
   {
     title: "EzyHR Attendance",
@@ -260,6 +312,7 @@ function Projects() {
           {projects.map((project) => (
             <Col md={4} className="project-card" key={project.title}>
               <ProjectCard
+                screens={project.screens}
                 slug={project.slug}
                 imgPath={project.slug ? `/screens/${project.slug}.webp` : project.imgPath}
                 title={project.title}
