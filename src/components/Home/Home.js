@@ -12,8 +12,8 @@ function Home() {
   const [chapter, setChapter] = useState(0);
   const chapters = [
     ["Zainal", "Salamun", t("brand.role"), id ?
-      "Saya developer fullstack dan mobile di Jakarta. Saya juga membuat pengalaman web 3D dan konten digital." :
-      "I’m a full-stack and mobile developer based in Jakarta. I also create interactive 3D websites and digital content."],
+      "Dari Jakarta, saya membuat aplikasi Android dan Flutter, sistem web, dan situs 3D yang bisa kamu jelajahi." :
+      "I build Android and Flutter apps, full-stack platforms and interactive 3D websites from Jakarta."],
     ["Yokke", "IMS", "Android / Flutter", id ?
       "Untuk tim lapangan Yokke, saya membangun aplikasi yang mencatat kunjungan dan menyinkronkan foto saat koneksi kembali." :
       "I built offline workflows for Yokke’s field teams so they can log visits and sync photos when connectivity returns.", "yokke"],

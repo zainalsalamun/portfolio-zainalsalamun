@@ -42,14 +42,14 @@ const translations = {
     "about.me": "I Am",
     "about.skills": "Professional Skillset",
     "about.tools": "Tools I Use",
-    "about.code": "Days I Code",
+    "about.code": "Contributions",
     "about.github": "View my GitHub profile",
     "about.githubActivity": "Live GitHub activity",
     "about.contributions": "{{count}} contributions in the last year",
     "about.currentFocusLabel": "Current focus",
-    "about.currentFocusTitle": "Building resilient mobile products.",
+    "about.currentFocusTitle": "When the signal drops",
     "about.currentFocusBody":
-      "I’m currently focused on scalable Flutter and Android applications with clean architecture, dependable offline experiences, and thoughtful AI integrations.",
+      "At Yokke, technicians can finish a visit without a connection. I built the flow that saves their notes and photos on the device and syncs them when the signal returns.",
     "about.githubSelected": "Selected on GitHub",
     "about.featuredRepos": "Featured repositories",
     "about.featuredReposBody":
@@ -64,7 +64,7 @@ const translations = {
     "certifications.eyebrow": "Continuous learning",
     "certifications.title": "Certifications",
     "certifications.subtitle":
-      "A verified learning journey across mobile, web, AI, cloud, product management, and software architecture.",
+      "My training in software development, AI and product management, grouped by year.",
     "certifications.issued": "Issued",
     "certifications.credential": "Credential ID",
     "certifications.credentials": "credentials",
@@ -83,9 +83,9 @@ const translations = {
     "about.education":
       "I hold a Bachelor’s degree in Informatics from Universitas Teknologi Digital Indonesia, formerly known as STMIK Akakom.",
     "about.experience":
-      "With experience dating back to 2016 in mobile application development, I specialize in Android and Flutter, supported by a strong foundation in object-oriented programming, problem-solving, and product thinking. I have worked across the complete application lifecycle—from translating product requirements and UI designs into working features to API integration, testing, deployment, and long-term maintenance.",
+      "I started with Android apps for hospital reservations. Today I build Flutter apps for field teams at Yokke and work on billing and customer support tools for RingNet.",
     "about.architecture":
-      "I enjoy applying SOLID principles, Clean Architecture, and scalable state management to create codebases that are easier to understand and maintain. I can build applications from the ground up or improve existing architectures, including systems that require offline-first data handling, background synchronization, location services, and native device integrations.",
+      "I use SOLID principles and Clean Architecture to separate interface code from business rules. That makes it easier to test changes, from a new payment method to a background sync job.",
     "about.activities": "Beyond coding, I enjoy:",
     "about.sports": "Futsal, football, and running",
     "about.reading": "Reading books",
@@ -101,12 +101,12 @@ const translations = {
     "resume.next": "Next",
     "resume.page": "Page",
     "resume.of": "of",
-    "footer.craft": "Designed & built with care",
+    "footer.craft": "Jakarta, Indonesia",
     "github.eyebrow": "GitHub portfolio",
     "github.title": "Code, collaboration &",
     "github.emphasis": "open source.",
     "github.subtitle":
-      "Selected repositories and a live view of the work I publish, explore, and improve on GitHub.",
+      "Source code for my finance, career and healthcare apps, plus a year of GitHub activity.",
   },
   id: {
     "nav.home": "Beranda",
@@ -143,14 +143,14 @@ const translations = {
     "about.me": "Saya",
     "about.skills": "Keahlian Profesional",
     "about.tools": "Tools yang Saya Gunakan",
-    "about.code": "Hari Saya Menulis Kode",
+    "about.code": "Kontribusi",
     "about.github": "Lihat profil GitHub saya",
     "about.githubActivity": "Aktivitas GitHub otomatis",
     "about.contributions": "{{count}} kontribusi dalam setahun terakhir",
     "about.currentFocusLabel": "Fokus saat ini",
-    "about.currentFocusTitle": "Membangun produk mobile yang tangguh.",
+    "about.currentFocusTitle": "Saat sinyal hilang",
     "about.currentFocusBody":
-      "Saat ini saya berfokus pada aplikasi Flutter dan Android yang skalabel dengan clean architecture, pengalaman offline yang andal, dan integrasi AI yang tepat guna.",
+      "Di Yokke, teknisi bisa menyelesaikan kunjungan tanpa koneksi internet. Saya membuat alur yang menyimpan catatan dan foto di perangkat, lalu menyinkronkannya saat sinyal kembali.",
     "about.githubSelected": "Pilihan di GitHub",
     "about.featuredRepos": "Repository unggulan",
     "about.featuredReposBody":
@@ -165,7 +165,7 @@ const translations = {
     "certifications.eyebrow": "Pembelajaran berkelanjutan",
     "certifications.title": "Sertifikasi",
     "certifications.subtitle":
-      "Perjalanan belajar terverifikasi di bidang mobile, web, AI, cloud, product management, dan arsitektur perangkat lunak.",
+      "Pelatihan pengembangan perangkat lunak, AI, dan manajemen produk yang saya ikuti, disusun per tahun.",
     "certifications.issued": "Diterbitkan",
     "certifications.credential": "ID kredensial",
     "certifications.credentials": "kredensial",
@@ -184,9 +184,9 @@ const translations = {
     "about.education":
       "Saya meraih gelar Sarjana Informatika dari Universitas Teknologi Digital Indonesia, sebelumnya dikenal sebagai STMIK Akakom.",
     "about.experience":
-      "Dengan pengalaman sejak 2016 dalam pengembangan aplikasi mobile, saya berfokus pada Android dan Flutter serta memiliki fondasi kuat dalam object-oriented programming, problem-solving, dan product thinking. Pengalaman saya mencakup seluruh siklus pengembangan aplikasi, mulai dari menerjemahkan kebutuhan produk dan desain UI menjadi fitur, integrasi API, pengujian, deployment, hingga pemeliharaan jangka panjang.",
+      "Saya mulai dari aplikasi reservasi rumah sakit di Android. Sekarang saya membuat aplikasi Flutter untuk tim lapangan Yokke dan mengembangkan sistem tagihan serta layanan pelanggan di RingNet.",
     "about.architecture":
-      "Saya menerapkan prinsip SOLID, Clean Architecture, dan state management yang skalabel untuk menghasilkan codebase yang mudah dipahami dan dipelihara. Saya mampu membangun aplikasi dari awal maupun meningkatkan arsitektur yang sudah ada, termasuk sistem dengan offline-first data handling, background synchronization, location services, dan integrasi perangkat native.",
+      "Saya memakai prinsip SOLID dan Clean Architecture untuk memisahkan antarmuka dari logika bisnis. Dengan begitu, perubahan seperti metode pembayaran baru atau sinkronisasi data lebih mudah diuji.",
     "about.activities": "Di luar coding, saya menikmati:",
     "about.sports": "Futsal, sepak bola, dan lari",
     "about.reading": "Membaca buku",
@@ -202,12 +202,12 @@ const translations = {
     "resume.next": "Berikutnya",
     "resume.page": "Halaman",
     "resume.of": "dari",
-    "footer.craft": "Didesain & dibangun dengan sepenuh hati",
+    "footer.craft": "Jakarta, Indonesia",
     "github.eyebrow": "Portofolio GitHub",
     "github.title": "Kode, kolaborasi &",
     "github.emphasis": "open source.",
     "github.subtitle":
-      "Repository pilihan dan aktivitas terbaru dari karya yang saya publikasikan, eksplorasi, dan kembangkan di GitHub.",
+      "Kode sumber aplikasi keuangan, karier, dan kesehatan saya, serta aktivitas GitHub setahun terakhir.",
   },
 };
 

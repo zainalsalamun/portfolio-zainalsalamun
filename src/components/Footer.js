@@ -25,6 +25,7 @@ function Footer() {
           <ul className="footer-icons">
             <li className="social-icons">
               <a
+                aria-label="GitHub"
                 href="https://github.com/zainalsalamun"
                 style={{ color: "white" }}
                 target="_blank" 
@@ -35,6 +36,7 @@ function Footer() {
             </li>
             <li className="social-icons">
               <a
+                aria-label="Twitter"
                 href="https://twitter.com/zainalsalamun"
                 style={{ color: "white" }}
                 target="_blank" 
@@ -45,6 +47,7 @@ function Footer() {
             </li>
             <li className="social-icons">
               <a
+                aria-label="LinkedIn"
                 href="https://www.linkedin.com/in/zainal-salamun-660a9598/"
                 style={{ color: "white" }}
                 target="_blank" 
@@ -55,6 +58,7 @@ function Footer() {
             </li>
             <li className="social-icons">
               <a
+                aria-label="Instagram"
                 href="https://www.instagram.com/zainalsalamun"
                 style={{ color: "white" }}
                 target="_blank" 
