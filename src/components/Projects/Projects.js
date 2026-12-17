@@ -8,8 +8,6 @@ import puskesmasbgr from "../../Assets/Projects/puskesmasbogor/puskesmasbogor2.j
 import catatanapps from "../../Assets/Projects/etc/catatanapps.jpeg";
 import firebasechat from "../../Assets/Projects/etc/firebasechat.jpeg";
 import movieapp from "../../Assets/Projects/etc/movieapp.jpeg";
-import salamubank from "../../Assets/Projects/etc/salamubank.jpeg";
-import ecommerce from "../../Assets/Projects/etc/ecommerce.jpeg";
 import todoapp from "../../Assets/Projects/etc/todoapp.jpeg";
 import movieapp2 from "../../Assets/Projects/etc/movieapp2.jpeg";
 import ekatalog from "../../Assets/Projects/etc/ekatalogshowroom.jpeg";
@@ -18,6 +16,8 @@ import ikea from "../../Assets/Projects/etc/ikea.jpeg";
 import { useLanguage } from "../../context/LanguageContext";
 import HospitalGallery from "./HospitalGallery";
 import Showcase from "./Showcase";
+
+const flutterSource = "https://github.com/zainalsalamun/flutter_project_clone/tree/master/lib/page_menu";
 
 export const projects = [
   {
@@ -104,7 +104,12 @@ export const projects = [
     tech: "Flutter • GetX • Hive • Gemini • ML Kit",
     sourceLabel: "GitHub",
     ghLink: "https://github.com/zainalsalamun/moni_mate_flutter",
-    coverTone: "ocean",
+    screens: [
+      { en: "Balance overview", id: "Ringkasan saldo", src: "/screens/monimate/dashboard_light.webp" },
+      { en: "Add a transaction", id: "Tambah transaksi", src: "/screens/monimate/add_light.webp" },
+      { en: "Spending statistics", id: "Statistik pengeluaran", src: "/screens/monimate/stats_dark.webp" },
+      { en: "Settings and backup", id: "Pengaturan dan pencadangan", src: "/screens/monimate/settings_light.webp" },
+    ],
   },
   {
     title: "CV Craft AI",
@@ -138,13 +143,183 @@ export const projects = [
     coverTone: "sky",
   },
   {
+    title: "Taman Kata Ajaib",
+    en: "A learning game for children aged 3–8 with reading, letter writing and early arithmetic activities.",
+    id: "Permainan untuk anak usia 3–8 tahun dengan latihan membaca, menulis huruf, dan berhitung.",
+    tech: "Flutter • Dart",
+    sourceLabel: "GitHub",
+    coverTone: "amber",
+    ghLink: "https://github.com/zainalsalamun/taman_kata_ajaib_flutter"
+  },
+  {
+    title: "Naltech Attendance",
+    en: "Employees record attendance on mobile. Administrators manage attendance records through a web dashboard backed by a Laravel API.",
+    id: "Karyawan mencatat kehadiran lewat ponsel. Admin mengelola data absensi lewat dasbor web yang terhubung ke API Laravel.",
+    tech: "Flutter • Laravel",
+    sourceLabel: "GitHub",
+    coverTone: "mint",
+    ghLink: "https://github.com/zainalsalamun/naltech-attendance"
+  },
+  {
+    title: "Bank J-NAL · Mobile & Merchant",
+    en: "A banking learning project pairing a customer app with a cashier app. Merchants can generate QRIS codes for a specific amount and hear payment alerts.",
+    id: "Proyek pembelajaran perbankan dengan aplikasi nasabah dan kasir. Merchant dapat membuat kode QRIS sesuai nominal dan menerima notifikasi suara saat pembayaran masuk.",
+    tech: "Flutter • BLoC • QRIS",
+    sourceLabel: "GitHub",
+    coverTone: "ocean",
+    ghLink: "https://github.com/zainalsalamun/bank_j-nal_app",
+    ghLabel: "Mobile",
+    secondaryGhLink: "https://github.com/zainalsalamun/bank_jnal_merchant_app",
+    secondaryGhLabel: "Merchant"
+  },
+  {
+    title: "Bank J-NAL · Admin & API",
+    en: "A dashboard for monitoring transactions and managing customers and merchants, paired with an API for savings pockets, cards and QRIS payments.",
+    id: "Dasbor untuk memantau transaksi dan mengelola nasabah serta merchant, dilengkapi API untuk kantong tabungan, kartu, dan pembayaran QRIS.",
+    tech: "Next.js • Express • Prisma • PostgreSQL",
+    sourceLabel: "GitHub",
+    coverTone: "violet",
+    ghLink: "https://github.com/zainalsalamun/bank_jnal_admin_web",
+    ghLabel: "Admin Web",
+    secondaryGhLink: "https://github.com/zainalsalamun/bank_jnal_backend",
+    secondaryGhLabel: "API"
+  },
+  {
+    title: "Airplane · Flight Booking UI",
+    en: "A Flutter booking prototype that takes travelers from browsing destinations to picking a seat, reviewing the fare and confirming a booking.",
+    id: "Prototipe pemesanan penerbangan untuk menjelajahi destinasi, memilih kursi, memeriksa biaya, dan mengonfirmasi pemesanan.",
+    tech: "Flutter • Dart",
+    sourceLabel: "GitHub",
+    ghLink: "https://github.com/zainalsalamun/airplane-project-ui-flutter",
+    screens: [
+      {
+        en: "Destinations",
+        id: "Destinasi",
+        src: "/screens/flutter/flight-4.webp"
+      },
+      {
+        en: "Trip details",
+        id: "Detail perjalanan",
+        src: "/screens/flutter/flight-5.webp"
+      },
+      {
+        en: "Seat selection",
+        id: "Pemilihan kursi",
+        src: "/screens/flutter/flight-6.webp"
+      },
+      {
+        en: "Checkout",
+        id: "Pembayaran",
+        src: "/screens/flutter/flight-7.webp"
+      },
+      {
+        en: "Booking confirmation",
+        id: "Konfirmasi pemesanan",
+        src: "/screens/flutter/flight-8.webp"
+      }
+    ]
+  },
+  {
+    title: "Fitaru Mobile",
+    en: "An early fitness app project with planned tracking for meals, exercise, weight and water intake.",
+    id: "Proyek awal aplikasi kebugaran dengan rencana pencatatan makanan, olahraga, berat badan, dan konsumsi air.",
+    tech: "Flutter • Dart",
+    sourceLabel: "GitHub",
+    coverTone: "lime",
+    ghLink: "https://github.com/zainalsalamun/fitaru-mobile"
+  },
+  {
+    title: "Tianyu mPOS Plugin",
+    en: "An unofficial Flutter plugin for connecting to Tianyu mobile payment terminals and handling card reader events.",
+    id: "Plugin Flutter tidak resmi untuk menghubungkan aplikasi ke terminal pembayaran Tianyu dan menangani proses pembacaan kartu.",
+    tech: "Flutter • Dart • mPOS",
+    sourceLabel: "GitHub",
+    coverTone: "sky",
+    ghLink: "https://github.com/zainalsalamun/flutter_tianyu_plugin"
+  },
+  {
+    title: "Flutter Learning Hub",
+    en: "An interactive learning platform with guided study tracks, a widget lab and progress tracking through experience points.",
+    id: "Platform belajar interaktif dengan jalur belajar terstruktur, lab widget, dan poin pengalaman untuk melacak kemajuan.",
+    tech: "Flutter • Dart",
+    sourceLabel: "GitHub",
+    coverTone: "coral",
+    ghLink: "https://github.com/zainalsalamun/flutter_learning_hub"
+  },
+  {
+    title: "Belajar Flutter",
+    en: "Practical lessons that progress from basic layouts to state management and separating application logic from views with MVC.",
+    id: "Latihan bertahap dari tata letak dasar dan pengelolaan state hingga pemisahan logika aplikasi dari tampilan dengan MVC.",
+    tech: "Flutter • State Management • MVC",
+    sourceLabel: "GitHub",
+    coverTone: "mint",
+    ghLink: "https://github.com/zainalsalamun/belajar_flutter"
+  },
+  {
+    title: "Belajar Dart Dasar",
+    en: "A command-line project for practicing Dart fundamentals outside a Flutter interface.",
+    id: "Proyek baris perintah untuk berlatih dasar pemrograman Dart tanpa antarmuka Flutter.",
+    tech: "Dart • CLI",
+    sourceLabel: "GitHub",
+    coverTone: "amber",
+    ghLink: "https://github.com/zainalsalamun/-belajar-dart-dasar"
+  },
+  {
     title: "Flutter UI Clone Showcase",
     en: "A curated Flutter showcase containing more than twenty mobile UI explorations inspired by products such as Bibit, Gojek, Livin, OVO, ShopeePay, Pintu, Traveloka, Talenta, TIX ID, and other original concepts.",
     id: "Showcase Flutter berisi lebih dari dua puluh eksplorasi UI mobile yang terinspirasi dari Bibit, Gojek, Livin, OVO, ShopeePay, Pintu, Traveloka, Talenta, TIX ID, dan berbagai konsep original.",
     tech: "Flutter • Dart • UI Engineering",
     sourceLabel: "GitHub",
     ghLink: "https://github.com/zainalsalamun/flutter_project_clone",
-    coverTone: "amber",
+    screens: [
+      ["gojek_home", "Gojek"],
+      ["aura_wallet", "Aura Wallet"],
+      ["brewez_coffee", "Brewez Coffee"],
+      ["bibit_home", "Bibit"],
+      ["livin_home", "Livin’ by Mandiri"],
+      ["ovo_home", "OVO"],
+      ["shoppe_home", "ShopeePay"],
+      ["pintu_home", "Pintu"],
+      ["traveloka_home", "Traveloka"],
+      ["glossy_music", "Glossy Music"],
+      ["glossy_shop", "Glossy Shop"],
+      ["habit_tracker", "Habit Tracker"],
+      ["inventory_app", "Inventory App"],
+      ["notification_center", "Notification Center", "Pusat notifikasi"],
+      ["nova_ai", "Nova AI"],
+      ["shark_fit", "Shark Fit"],
+      ["task_manager", "Task Manager"],
+      ["tix_id", "TIX ID"],
+      ["zenith_task", "Zenith Task"],
+      ["all_demo", "Demo menu", "Menu demo"],
+    ].map(([file, en, id = en]) => ({ en, id, src: `/screens/flutter/${file}.webp` })),
+  },
+  {
+    title: "Lumina Smart Home",
+    en: "A smart home UI concept with room controls, energy charts and quick commands for lights, air conditioning and other devices.",
+    id: "Konsep UI rumah pintar untuk mengatur perangkat per ruangan, memantau konsumsi listrik, dan menjalankan perintah cepat untuk lampu dan AC.",
+    tech: "Flutter • Dart • Smart Home",
+    sourceLabel: "UI Concept",
+    ghLink: flutterSource + "/lumina_home",
+    screens: [
+      { en: "Room controls", id: "Kontrol ruangan", src: "/screens/flutter/home.webp" },
+      { en: "Energy usage", id: "Konsumsi listrik", src: "/screens/flutter/stats.webp" },
+      { en: "Voice commands", id: "Perintah suara", src: "/screens/flutter/voice.webp" },
+      { en: "Lumina dashboard", id: "Dasbor Lumina", src: "/screens/flutter/lumina_home.webp" },
+    ],
+  },
+  {
+    title: "Absensi · Talenta UI",
+    en: "An attendance UI study covering shift schedules, clock-in and clock-out actions, and a monthly log of working hours and late arrivals.",
+    id: "Eksplorasi UI absensi untuk melihat jadwal kerja, mencatat jam masuk dan pulang, serta meninjau riwayat kehadiran dan keterlambatan bulanan.",
+    tech: "Flutter • Dart • HR",
+    sourceLabel: "UI Concept",
+    ghLink: flutterSource + "/talenta",
+    screens: [
+      { en: "Talenta dashboard", id: "Dasbor Talenta", src: "/screens/flutter/talenta.webp" },
+      { en: "Clock in and out", id: "Absen masuk dan pulang", src: "/screens/flutter/live.webp" },
+      { en: "Attendance log", id: "Riwayat kehadiran", src: "/screens/flutter/logs.webp" },
+    ],
   },
   {
     title: "KAI Access UI",
@@ -155,7 +330,37 @@ export const projects = [
     ghLink: "https://github.com/zainalsalamun/flutter-kai-access",
     demoLink: "https://www.linkedin.com/in/zainal-salamun-660a9598/",
     demoLabel: "LinkedIn",
-    coverTone: "rail",
+    screens: [
+      { en: "Home", id: "Beranda", src: "/screens/flutter/kai.webp" },
+      { en: "Intercity routes", id: "Kereta antarkota", src: "/screens/flutter/route.webp" },
+      { en: "Train search", id: "Pencarian kereta", src: "/screens/flutter/trains.webp" },
+      { en: "Seat selection", id: "Pemilihan kursi", src: "/screens/flutter/seats.webp" },
+    ],
+  },
+  {
+    title: "Device Diagnostics",
+    en: "Inspect display resolution, refresh rates and available hardware sensors in Flutter. The previews use sample device data.",
+    id: "Pemeriksaan resolusi layar, refresh rate, dan ketersediaan sensor perangkat dengan Flutter. Pratinjau menggunakan data contoh.",
+    tech: "Flutter • BLoC • Sensors",
+    sourceLabel: "Developer Tools",
+    ghLink: flutterSource + "/device_diagnostics",
+    screens: [
+      { en: "Display specifications", id: "Spesifikasi layar", src: "/screens/flutter/display.webp" },
+      { en: "Sensor checklist", id: "Daftar sensor", src: "/screens/flutter/sensors.webp" },
+    ],
+  },
+  {
+    title: "Flutter Basic Widgets",
+    en: "A searchable widget catalogue with live examples. Adjust sizes, colors and positioning, then compare the result with the Dart source code.",
+    id: "Katalog widget dengan pencarian dan contoh interaktif. Ubah ukuran, warna, dan posisi, lalu bandingkan hasilnya dengan kode Dart.",
+    tech: "Flutter • Dart • Material",
+    sourceLabel: "Flutter Learning Hub",
+    ghLink: flutterSource + "/flutter_learning_hub/basics",
+    screens: [
+      { en: "Widget catalogue", id: "Katalog widget", src: "/screens/flutter/basics.webp" },
+      { en: "Container playground", id: "Eksperimen Container", src: "/screens/flutter/example.webp" },
+      { en: "Stack and Positioned", id: "Stack dan Positioned", src: "/screens/flutter/stack.webp" },
+    ],
   },
   {
     slug: "myringnet",
@@ -261,14 +466,53 @@ export const projects = [
   },
   {
     title: "Salamu Bank UI",
-    imgPath: salamubank,
+    tech: "Flutter • Dart",
+    screens: [
+      {
+        en: "Banking dashboard",
+        id: "Dasbor bank",
+        src: "/screens/flutter/salamu-home1.webp"
+      },
+      {
+        en: "Transactions",
+        id: "Transaksi",
+        src: "/screens/flutter/salamu-home2.webp"
+      },
+      {
+        en: "Welcome",
+        id: "Perkenalan",
+        src: "/screens/flutter/salamu-onboarding1.webp"
+      }
+    ],
     en: "A Flutter banking interface exploration focused on translating a modern financial product design into reusable mobile components.",
     id: "Eksplorasi antarmuka perbankan berbasis Flutter yang berfokus pada penerjemahan desain produk finansial modern menjadi komponen mobile reusable.",
     ghLink: "https://github.com/zainalsalamun/bank_salamu_master",
   },
   {
-    title: "Flutter E-commerce",
-    imgPath: ecommerce,
+    title: "Shoes · Flutter E-commerce",
+    tech: "Flutter • Provider",
+    screens: [
+      {
+        en: "Storefront",
+        id: "Beranda toko",
+        src: "/screens/flutter/shoes-1.webp"
+      },
+      {
+        en: "Product details",
+        id: "Detail produk",
+        src: "/screens/flutter/shoes-3.webp"
+      },
+      {
+        en: "Store chat",
+        id: "Obrolan toko",
+        src: "/screens/flutter/shoes-5.webp"
+      },
+      {
+        en: "Favorites",
+        id: "Favorit",
+        src: "/screens/flutter/shoes-9.webp"
+      }
+    ],
     en: "A Flutter commerce application featuring authentication, product browsing, checkout, persistence, and Provider-based state management.",
     id: "Aplikasi commerce berbasis Flutter dengan autentikasi, katalog produk, checkout, penyimpanan data, dan state management menggunakan Provider.",
     ghLink: "https://github.com/zainalsalamun/shoes_project",
@@ -298,8 +542,11 @@ export const projects = [
   {
     title: "Flash Coffee Redesign",
     imgPath: revampflashcoffe,
-    en: "A product-management case study from Binar Academy, created in collaboration with a UI/UX team to rethink the Flash Coffee mobile experience.",
-    id: "Studi kasus product management dari Binar Academy yang dibuat bersama tim UI/UX untuk merancang ulang pengalaman mobile Flash Coffee.",
+    en: "A Binar Academy redesign case study with a UI/UX team, alongside a Flutter prototype covering onboarding, the drinks menu, promotions and rewards missions.",
+    id: "Studi kasus desain ulang bersama tim UI/UX Binar Academy dan prototipe Flutter yang mencakup pengenalan aplikasi, menu minuman, promo, dan misi berhadiah.",
+    tech: "Flutter • Dart",
+    ghLink: "https://github.com/zainalsalamun/flutter_flash_coffe",
+    demoLabel: "Behance",
     demoLink: "https://www.behance.net/gallery/166689967/Revamp-Flash-Coffee-App-2023",
   },
   {
