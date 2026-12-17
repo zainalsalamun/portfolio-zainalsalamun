@@ -207,11 +207,9 @@ function Certifications() {
   const { language, t } = useLanguage();
 
   return (
-    <section className="certifications-section" aria-labelledby="certifications-title">
+    <section className="certifications-section" aria-label={t("certifications.title")}>
       <header className="certifications-header">
         <div>
-          <span className="section-eyebrow">{t("certifications.eyebrow")}</span>
-          <h2 id="certifications-title">{t("certifications.title")}</h2>
           <div className="certifications-summary" aria-label={t("certifications.summaryLabel")}>
             <span><strong>20</strong> {t("certifications.credentials")}</span>
             <span><strong>5</strong> {t("certifications.issuers")}</span>
@@ -220,7 +218,6 @@ function Certifications() {
         </div>
 
         <div className="certifications-intro">
-          <p>{t("certifications.subtitle")}</p>
           <a
             href="https://www.linkedin.com/in/zainal-salamun-660a9598/details/certifications/"
             target="_blank"
