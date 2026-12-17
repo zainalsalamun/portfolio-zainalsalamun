@@ -1136,23 +1136,49 @@ button:focus,
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.experience-app-grid > a {
+.experience-app {
   display: flex;
   min-height: 82px;
-  padding: 0.75rem;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.6rem;
   border: 1px solid var(--line);
   border-radius: 12px;
-  color: var(--ink);
   background: rgba(12, 29, 39, 0.025);
-  text-decoration: none;
   transition: 0.2s ease;
 }
 
-.experience-app-grid > a:hover {
-  border-color: #30a14e;
+.experience-app > a {
+  display: flex;
+  flex: 1;
+  padding: 0.75rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.experience-thumbnail {
+  align-self: center;
+  flex: 0 0 clamp(46px, 5vw, 62px);
+  margin-left: 0.65rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.experience-thumbnail img, .experience-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14% / 6%;
+}
+
+.experience-thumbnail img { margin: 0.5rem 0; }
+.experience-preview { max-width: 29vh; margin: 0 auto 0.6rem; }
+
+.experience-app:is(:hover, :focus-within) {
+  border-color: var(--accent-dark);
   background: var(--white);
   transform: translateY(-2px);
 }

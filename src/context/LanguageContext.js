@@ -59,7 +59,7 @@ const translations = {
     "experience.eyebrow": "Professional journey",
     "experience.title": "Work experience",
     "experience.subtitle":
-      "Nine years of building and maintaining mobile products across fintech, field operations, HR, community platforms, and healthcare.",
+      "From Android hospital reservations in 2016 to field operations at Yokke and full-stack ISP systems at RingNet.",
     "experience.publishedApps": "Hospital reservation portfolio",
     "certifications.eyebrow": "Continuous learning",
     "certifications.title": "Certifications",
@@ -79,11 +79,11 @@ const translations = {
     "about.currentPrefix": "I currently work as an",
     "about.currentRole": "Assistant Manager – Mobile Developer at Yokke",
     "about.currentSuffix":
-      "where I develop and maintain Flutter applications that support inventory management and field operations.",
+      "where I develop and maintain Flutter applications that support inventory management and field operations. I also freelance as a Full Stack Engineer at RingNet.",
     "about.education":
       "I hold a Bachelor’s degree in Informatics from Universitas Teknologi Digital Indonesia, formerly known as STMIK Akakom.",
     "about.experience":
-      "With more than nine years of experience in mobile application development, I specialize in Android and Flutter, supported by a strong foundation in object-oriented programming, problem-solving, and product thinking. I have worked across the complete application lifecycle—from translating product requirements and UI designs into working features to API integration, testing, deployment, and long-term maintenance.",
+      "With experience dating back to 2016 in mobile application development, I specialize in Android and Flutter, supported by a strong foundation in object-oriented programming, problem-solving, and product thinking. I have worked across the complete application lifecycle—from translating product requirements and UI designs into working features to API integration, testing, deployment, and long-term maintenance.",
     "about.architecture":
       "I enjoy applying SOLID principles, Clean Architecture, and scalable state management to create codebases that are easier to understand and maintain. I can build applications from the ground up or improve existing architectures, including systems that require offline-first data handling, background synchronization, location services, and native device integrations.",
     "about.activities": "Beyond coding, I enjoy:",
@@ -160,7 +160,7 @@ const translations = {
     "experience.eyebrow": "Perjalanan profesional",
     "experience.title": "Pengalaman kerja",
     "experience.subtitle":
-      "Sembilan tahun membangun dan memelihara produk mobile untuk fintech, operasional lapangan, HR, platform komunitas, dan layanan kesehatan.",
+      "Dari aplikasi reservasi rumah sakit Android pada 2016 hingga operasional lapangan di Yokke dan sistem ISP full-stack di RingNet.",
     "experience.publishedApps": "Portofolio aplikasi reservasi rumah sakit",
     "certifications.eyebrow": "Pembelajaran berkelanjutan",
     "certifications.title": "Sertifikasi",
@@ -180,11 +180,11 @@ const translations = {
     "about.currentPrefix": "Saat ini saya bekerja sebagai",
     "about.currentRole": "Assistant Manager – Mobile Developer di Yokke",
     "about.currentSuffix":
-      "dan mengembangkan serta memelihara aplikasi Flutter untuk mendukung manajemen inventaris dan operasional lapangan.",
+      "dan mengembangkan serta memelihara aplikasi Flutter untuk mendukung manajemen inventaris dan operasional lapangan. Saya juga bekerja lepas sebagai Full Stack Engineer di RingNet.",
     "about.education":
       "Saya meraih gelar Sarjana Informatika dari Universitas Teknologi Digital Indonesia, sebelumnya dikenal sebagai STMIK Akakom.",
     "about.experience":
-      "Dengan pengalaman lebih dari sembilan tahun dalam pengembangan aplikasi mobile, saya berfokus pada Android dan Flutter serta memiliki fondasi kuat dalam object-oriented programming, problem-solving, dan product thinking. Pengalaman saya mencakup seluruh siklus pengembangan aplikasi, mulai dari menerjemahkan kebutuhan produk dan desain UI menjadi fitur, integrasi API, pengujian, deployment, hingga pemeliharaan jangka panjang.",
+      "Dengan pengalaman sejak 2016 dalam pengembangan aplikasi mobile, saya berfokus pada Android dan Flutter serta memiliki fondasi kuat dalam object-oriented programming, problem-solving, dan product thinking. Pengalaman saya mencakup seluruh siklus pengembangan aplikasi, mulai dari menerjemahkan kebutuhan produk dan desain UI menjadi fitur, integrasi API, pengujian, deployment, hingga pemeliharaan jangka panjang.",
     "about.architecture":
       "Saya menerapkan prinsip SOLID, Clean Architecture, dan state management yang skalabel untuk menghasilkan codebase yang mudah dipahami dan dipelihara. Saya mampu membangun aplikasi dari awal maupun meningkatkan arsitektur yang sudah ada, termasuk sistem dengan offline-first data handling, background synchronization, location services, dan integrasi perangkat native.",
     "about.activities": "Di luar coding, saya menikmati:",
